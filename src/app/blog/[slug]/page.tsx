@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { brand, posts, roleHash } from "@/content/site";
+import { brand, posts } from "@/content/site";
 import { SITE_URL } from "@/lib/analytics";
 import { JsonLd } from "@/lib/json-ld";
 import { openGraph } from "@/lib/seo";
@@ -89,8 +89,8 @@ export default async function BlogPost({ params }: Props) {
               (İngilizce) · Güncellendi: <time dateTime={post.updated}>{dateFormat.format(new Date(post.updated))}</time>
             </p>
           </div>
-          <Link href={`/#${roleHash[post.role]}`} className="mt-8 inline-block bg-ink px-6 py-3.5 font-bold text-paper hover:bg-post">
-            {post.role === "brand" ? "Satıcı başvurusuna geç" : "Creator başvurusuna geç"} →
+          <Link href={`/#basvuru-${post.role}`} className="mt-8 inline-block bg-ink px-6 py-3.5 font-bold text-paper hover:bg-post">
+            {post.role === "brand" ? "Marka başvurusuna geç" : "Creator başvurusuna geç"} →
           </Link>
         </article>
         <aside className="mx-auto max-w-6xl px-5 pt-20">

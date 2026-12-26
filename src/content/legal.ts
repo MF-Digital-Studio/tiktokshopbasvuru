@@ -16,7 +16,7 @@ export type LegalSection = { heading: string; paragraphs?: string[]; items?: str
 export const notice: { title: string; intro: string; sections: LegalSection[] } = {
   title: "Gizlilik ve aydınlatma metni",
   intro:
-    "Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (KVKK) 10. maddesi uyarınca, bu sitedeki başvuru formunu doldurduğunda kişisel verilerinin nasıl işlendiğini açıklar.",
+    "Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (KVKK) 10. maddesi uyarınca, başvuru formunu doldururken kişisel verilerinin nasıl işlendiğini açıklar.",
   sections: [
     {
       heading: "Veri sorumlusu",
@@ -28,7 +28,7 @@ export const notice: { title: string; intro: string; sections: LegalSection[] } 
       heading: "Hangi verilerini işliyoruz?",
       items: [
         "Ad soyad ve e-posta adresin; creator başvurusunda ayrıca telefon numaran ve istersen cinsiyetin ile doğum tarihin.",
-        "Formda verdiğin bilgiler: ürün veya içerik kategorileri; satıcı başvurusunda marka adı ve istersen web sitesi veya mağaza linki.",
+        "Formda verdiğin bilgiler: ürün veya içerik kategorileri; marka başvurusunda marka adı ve istersen web sitesi veya mağaza linki.",
         "Creator başvurusunda TikTok kullanıcı adın ve takipçi sayın; istersen Instagram ve YouTube hesapların, bağlı olduğun ajans, adres bilgilerin, beden ölçülerin (boy, kilo, ayakkabı ve kıyafet bedeni) ve içerik başına ücretlerin.",
         "Mesaj alanına kendi isteğinle yazdıkların. Sağlık, inanç gibi özel nitelikli bilgilerini buraya yazmamanı rica ederiz.",
         "Siteyi barındıran sunucuların teknik kayıtları (IP adresi, tarih ve saat, tarayıcı bilgisi).",
@@ -75,6 +75,7 @@ export const notice: { title: string; intro: string; sections: LegalSection[] } 
           : [
               "Bu site çerez kullanmaz, analiz veya reklam amaçlı hiçbir izleme aracı içermez.",
             ]),
+        "Sayfadaki YouTube videolarının küçük resimleri Google sunucularından yüklenir; bu sırada IP adresin Google’a ulaşır. Bir videoyu oynatırsan YouTube’un oynatıcısı yüklenir ve Google’ın kendi koşulları geçerli olur.",
       ],
     },
     {

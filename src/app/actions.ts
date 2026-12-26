@@ -76,6 +76,7 @@ export async function submitApplication(
 
   const fullName = [values.name, values.surname].filter(Boolean).join(" ");
   const { html, text } = renderApplicationEmail({
+    kind: type,
     title: def.title,
     name: fullName,
     sections: def.sections

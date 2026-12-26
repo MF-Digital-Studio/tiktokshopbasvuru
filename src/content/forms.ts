@@ -33,6 +33,7 @@ export const MULTI_SEPARATOR = " • ";
 
 type FormDef = {
   title: string;
+  intro: string;
   subject: string;
   sections: FormSection[];
   /** Kapsamlı veri toplanan formda aydınlatma metninin okunduğu işaretlenir. */
@@ -216,11 +217,11 @@ function price(name: string, label: string): FieldDef {
 
 export const formDefs: Record<FormType, FormDef> = {
   brand: {
-    title: "Satıcı başvurusu",
-    subject: "Yeni satıcı başvurusu",
+    title: "Marka başvurusu",
+    intro: "Markanı kısaca anlat.",
+    subject: "Yeni marka başvurusu",
     sections: [
       {
-        title: "Gönderici",
         fields: [
           {
             name: "name",
@@ -231,11 +232,6 @@ export const formDefs: Record<FormType, FormDef> = {
             maxLength: 120,
           },
           email,
-        ],
-      },
-      {
-        title: "Kolide ne var?",
-        fields: [
           {
             name: "brand",
             label: "Marka adı",
@@ -262,11 +258,6 @@ export const formDefs: Record<FormType, FormDef> = {
             options: categories,
             maxLength: 1000,
           },
-        ],
-      },
-      {
-        title: "Not ekle",
-        fields: [
           message,
         ],
       },
@@ -274,11 +265,12 @@ export const formDefs: Record<FormType, FormDef> = {
   },
   creator: {
     title: "Creator başvurusu",
+    intro: "Kendini ve hesaplarını anlat.",
     subject: "Yeni creator başvurusu",
     requireNotice: true,
     sections: [
       {
-        title: "Gönderici",
+        title: "Kişisel bilgiler",
         fields: [
           {
             name: "name",
@@ -330,7 +322,7 @@ export const formDefs: Record<FormType, FormDef> = {
         ],
       },
       {
-        title: "Hesapların",
+        title: "Sosyal medya hesapların",
         note: "TikTok zorunlu, diğerlerini varsa doldur.",
         fields: [
           ...social("tiktok", "TikTok", "takipçi sayısı", false),
@@ -339,7 +331,7 @@ export const formDefs: Record<FormType, FormDef> = {
         ],
       },
       {
-        title: "Kolide ne var?",
+        title: "Kategori ve konum",
         note: "Ürettiğin içerik alanları ve yaşadığın yer.",
         fields: [
           {
@@ -400,7 +392,7 @@ export const formDefs: Record<FormType, FormDef> = {
         ],
       },
       {
-        title: "Beden bilgileri",
+        title: "Fiziksel bilgiler",
         note: "Kıyafet ve ürün gönderimi olan işler için.",
         compact: true,
         fields: [
@@ -420,7 +412,7 @@ export const formDefs: Record<FormType, FormDef> = {
         ],
       },
       {
-        title: "Ücretlerin",
+        title: "Fiyat listen",
         note: "İçerik başına ücretin. Bilmediklerini boş bırak.",
         compact: true,
         fields: [
@@ -433,19 +425,19 @@ export const formDefs: Record<FormType, FormDef> = {
           price("YtVideo", "YouTube uzun video"),
         ],
       },
-      { title: "Not ekle", fields: [{ ...message, label: "Bize iletmek istediklerin" }] },
+      { title: "Mesajın", fields: [{ ...message, label: "Bize iletmek istediklerin" }] },
     ],
   },
 };
 
 export const formCopy = {
-  submit: "Koliyi gönder",
-  sending: "Yola çıkıyor…",
-  next: "Devam et",
-  back: "Geri",
-  successTitle: "Gönderildi",
-  successText: "Başvurun bize ulaştı. İnceleyip e-postayla döneceğiz.",
+  submit: "Başvuruyu gönder",
+  sending: "Gönderiliyor…",
+  back: "Geri çevir",
+  successTitle: "Alındı",
+  successText: "Başvurun bize ulaştı. Sana e-postayla döneceğiz.",
   again: "Yeni başvuru",
+  close: "Ana sayfaya dön",
   errorGeneric: "Gönderilemedi. Biraz sonra tekrar dene.",
   errorField: "Şu alanı kontrol et:",
   errorNotice: "Devam etmek için aydınlatma metnini okuduğunu işaretle.",

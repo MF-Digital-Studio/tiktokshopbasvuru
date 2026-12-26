@@ -2,79 +2,104 @@ export const brand = "TikTok Shop Başvuru";
 export const domain = "tiktokshopbasvuru.com";
 export const disclaimer = "Bağımsız bir başvuru sitesidir, TikTok’un resmî sitesi değildir.";
 
-export type Role = "brand" | "creator";
-
-/** Adres çubuğundaki karşılıklar: /#basvuru-satici, /#basvuru-uretici */
-export const roleHash: Record<Role, string> = { brand: "basvuru-satici", creator: "basvuru-uretici" };
-
-export const nav = [
-  { href: "/#surec", label: "Süreç" },
-  { href: "/#hazirlik", label: "Hazırlık listesi" },
-  { href: "/blog", label: "Rehber" },
-  { href: "/#sorular", label: "Sorular" },
-];
+export type RoleKey = "brand" | "creator";
 
 export const hero = {
-  eyebrow: "başvuru masası",
-  title: ["Başvurunu paketle,", "yola çıkaralım."],
-  text: "İster ürün satan bir marka ol, ister video çeken bir creator: bilgilerini birkaç adımda doldur, ekibimiz okuyup sana e-postayla dönsün.",
-  brandCta: "Ürün satıyorum",
-  creatorCta: "İçerik üretiyorum",
+  titleStart: "TikTok Shop’ta",
+  titleEnd: "hangi koli senin?",
+  text: "Ürün satmak ya da içeriklerinden komisyon kazanmak: sana uyan koliyi seç.",
+  brandCta: "Markayım",
+  creatorCta: "Creator’ım",
 };
 
-export const intro = {
-  title: "Önce şunu netleştirelim: TikTok Shop ne?",
-  text: "TikTok Shop, izleyicinin gördüğü ürünü uygulamadan çıkmadan sipariş edebildiği alışveriş bölümüdür. Her ülkede açık değildir; satıcı ve creator koşulları da pazara göre değişir.",
-  sides: [
-    {
-      role: "brand" as const,
-      name: "Satıcı tarafı",
-      text: "Ürünlerini mağazana ekler, stok ve kargoyu yönetirsin. Creator’larla anlaşır, sattıkları her uygun sipariş için komisyon ödersin.",
+export const footer = {
+  title: ["Ürünün mü var,", "videoların mı?"],
+  brandCta: "Marka olarak başvur",
+  creatorCta: "Creator olarak başvur",
+};
+
+export type RoleContent = {
+  key: RoleKey;
+  tab: string;
+  eyebrow: string;
+  title: string;
+  text: string;
+  phone: {
+    label: string;
+    steps: { scene: string; captionLabel: string; captionText: string }[];
+    note: string;
+  };
+  cards: { title: string; text: string }[];
+  video: {
+    heading: string;
+    text: string;
+    title: string;
+    channel: string;
+    youtubeId?: string;
+  };
+  cta: string;
+};
+
+export const roles: RoleContent[] = [
+  {
+    key: "brand",
+    tab: "Markalar için",
+    eyebrow: "Markalar için",
+    title: "TikTok Shop nedir?",
+    text: "TikTok Shop, sunulduğu ülkelerde ürünlerini TikTok’un içinden satmanı sağlayan mağaza alanı. İzleyici videoda ya da canlı yayında gördüğü ürüne dokunur ve uygulamadan çıkmadan sipariş verir.",
+    phone: {
+      label: "TikTok Shop / Marka",
+      steps: [
+        { scene: "Mağazaya ekle", captionLabel: "Ürün kataloğu", captionText: "Saklama kabını mağazana fotoğraf, ölçü ve fiyatıyla ekle." },
+        { scene: "Creator bul", captionLabel: "Numune gönderimi", captionText: "Mutfak düzeni videoları çeken bir creator ile anlaş ve denemesi için ürün yolla." },
+        { scene: "Videoda göster", captionLabel: "Ürün bağlantılı video", captionText: "Creator kabı ters çevirip sızdırmadığını gösterir; izleyici bağlantıdan ürünü açar." },
+        { scene: "Siparişi gönder", captionLabel: "Komisyon", captionText: "Uygun satış oluşunca paketi hazırlarsın, creator da kampanya oranında komisyon alır." },
+      ],
+      note: "Saklama kabı örneği · Marka tarafı",
     },
-    {
-      role: "creator" as const,
-      name: "Creator tarafı",
-      text: "Ürün üretmeden, başkasının ürününü videoda veya canlı yayında gösterirsin. Bağlantından gelen uygun satışlardan komisyon kazanabilirsin.",
+    cards: [
+      { title: "Mağazanı kur", text: "Hedef ülkedeki koşulları sağlıyorsan Seller Center’da mağaza açar, ürünlerini listeler ve siparişleri oradan yönetirsin." },
+      { title: "Creator’larla büyü", text: "Ürününü kullanan bir creator, videosuna alışveriş bağlantısı ekleyebilir. Bağlantıdan gelen uygun satışlar için komisyon ödersin." },
+    ],
+    video: {
+      heading: "Bir markanın deneyimini dinle",
+      text: "Printify röportajında Ryan Schrater, giyim mağazası için kısa videoları ve affiliate iş birliklerini nasıl kullandığını anlatıyor. İngilizce.",
+      title: "I Quit My 9-to-5 and Hit $500K on TikTok Shop",
+      channel: "Printify",
+      youtubeId: "a9L_WA1qnIo",
     },
-  ],
-};
-
-export const tracking = {
-  title: "Başvurun nerede?",
-  text: "Gönderdikten sonra neler olacağını kargo takibi gibi anlattık.",
-  stops: [
-    { title: "Paketlendi", text: "Formu doldurup gönderirsin. Bilgilerin ekibimizin e-posta kutusuna düşer." },
-    { title: "Ayrım merkezinde", text: "Başvurunu okur, ürününe veya içerik alanına ve hedeflediğin pazara bakarız." },
-    { title: "Dağıtıma çıktı", text: "Uygun bir yol görürsek e-postayla yazar, eksik bilgileri ve sonraki adımı konuşuruz." },
-    { title: "Teslim", text: "Anlaşırsak mağaza hazırlığı ya da creator iş birliği planını birlikte kurarız." },
-  ],
-  note: "Başvuru bir ön değerlendirmedir; mağaza açılışı, TikTok onayı veya gelir garantisi vermez.",
-};
-
-export const checklist: Record<Role, { tab: string; items: { title: string; text: string }[] }> = {
-  brand: {
-    tab: "Satıcı kolisi",
-    items: [
-      { title: "Satmak istediğim ürünler belli", text: "İlk etapta öne çıkaracağın birkaç ürün yeterli." },
-      { title: "Hedef pazarımı biliyorum", text: "TikTok Shop’un o ülkede sunulduğunu kontrol et." },
-      { title: "Şirket ve vergi belgelerim hazır", text: "Satıcı hesabında istenen belgeler ülkeye göre değişir." },
-      { title: "Ürün görsellerim ve ölçülerim tam", text: "Başlık, fotoğraf, ölçü ve malzeme bilgisi." },
-      { title: "Stok ve kargo planım var", text: "Gönderim süresi ve iade koşulları yazılı olsun." },
-      { title: "Creator’a komisyon ayırabilirim", text: "Fiyatını hesaplarken komisyon payını ekle." },
-    ],
+    cta: "Marka olarak başvur",
   },
-  creator: {
-    tab: "Creator kolisi",
-    items: [
-      { title: "TikTok hesabım açık ve aktif", text: "Son dönemde düzenli video paylaşıyor ol." },
-      { title: "Ne ürettiğim bir cümlede anlaşılıyor", text: "Örneğin: küçük mutfaklar için pratik tarifler." },
-      { title: "Takipçi sayımı ve pazar koşulunu biliyorum", text: "Alt sınır ülkeye göre değişir." },
-      { title: "Ürünü kamerada gösterebiliyorum", text: "Deneme, karşılaştırma ya da önce-sonra videosu." },
-      { title: "İş birliğini açıkça belirtirim", text: "İzleyici reklam olduğunu anlayabilmeli." },
-      { title: "E-posta kutumu takip ediyorum", text: "Dönüşümüz e-postayla olacak." },
+  {
+    key: "creator",
+    tab: "Creator’lar için",
+    eyebrow: "Creator’lar için",
+    title: "TikTok Shop nedir?",
+    text: "TikTok Shop, sunulduğu ülkelerde başka markaların ürünlerini videolarında tanıtıp satıştan komisyon alabileceğin alışveriş alanı. Kendi ürünün olmasına gerek yok.",
+    phone: {
+      label: "TikTok Shop / Creator",
+      steps: [
+        { scene: "Fikri bul", captionLabel: "Kitlenin sorusu", captionText: "“Çantada çorba taşınır mı?” Takipçinin merak ettiği soruyla başla." },
+        { scene: "Ürünü dene", captionLabel: "Ürün denemesi", captionText: "Saklama kabını kendin kullan. Numune sunuluyorsa markadan iste." },
+        { scene: "Çekimi yap", captionLabel: "Ürün bağlantılı video", captionText: "Kapağı kapat, ters çevir, sonucu göster ve ürünü videoya bağla." },
+        { scene: "Satışı takip et", captionLabel: "Komisyon", captionText: "Bağlantından uygun bir alışveriş yapılırsa komisyon kazanabilirsin." },
+      ],
+      note: "Saklama kabı örneği · Creator tarafı",
+    },
+    cards: [
+      { title: "Sana uyan ürünü seç", text: "Zaten konuştuğun konudan bir ürünle başla. Cilt bakımı anlatıyorsan bir nemlendirici doğal durur; numune varsa markadan iste." },
+      { title: "Göster, anlat, bağla", text: "Ürünü videoda ya da canlı yayında dene. İzleyici eklediğin bağlantıdan uygun bir alışveriş yaparsa komisyon kazanabilirsin." },
     ],
+    video: {
+      heading: "Bir creator’ın hikâyesini dinle",
+      text: "Brands Meet Creators röportajında Ashley, ürün seçimini ve satış getiren videosunu örnekle anlatıyor. İngilizce.",
+      title: "She made $13k in her first 2 weeks with TikTok Shop Affiliate",
+      channel: "Brands Meet Creators",
+      youtubeId: "Pc-O4eyN7yY",
+    },
+    cta: "Creator olarak başvur",
   },
-};
+];
 
 /** `text` içinde [etiket](/yol) yazımı site içi bağlantı olur. */
 export type Post = {
@@ -82,7 +107,9 @@ export type Post = {
   tag: string;
   title: string;
   text: string;
-  role: Role;
+  role: RoleKey;
+  /** Ana sayfada hangi tarafa gösterilir; yoksa ikisine de. */
+  only?: RoleKey;
   sections: { heading: string; text: string }[];
   source: { label: string; url: string };
   published: string;
@@ -92,10 +119,11 @@ export type Post = {
 export const posts: Post[] = [
   {
     slug: "satici-basvurusu-oncesi-hazirlik",
-    tag: "Satıcı",
-    title: "Satıcı başvurusundan önce neleri hazırlamalısın?",
+    tag: "Marka",
+    title: "Marka başvurusundan önce neleri hazırlamalısın?",
     text: "Ürün bilgisinden kargo planına, başvuru öncesinde masanda olması gerekenler.",
     role: "brand",
+    only: "brand",
     sections: [
       { heading: "Ürününü tek bir soruyla anlat", text: "Müşteri ürününü görünce ilk neyi sorar? Bir saklama kabı için bu çoğunlukla “sızdırır mı?” olur. Bu sorunun cevabını videoda gösterebiliyorsan elinde iyi bir başlangıç var demektir." },
       { heading: "Ürün sayfası eksiksiz olsun", text: "İyi bir video izleyiciyi sayfaya getirir, siparişi ise sayfa aldırır. Başlığı sade yaz, ölçü ve malzeme bilgisini ekle, görsellerde ürünün gerçek rengini koru." },
@@ -112,11 +140,12 @@ export const posts: Post[] = [
     title: "İlk ürün videonu nasıl kurarsın?",
     text: "Tek ürün, tek soru, tek deneme: ilk bağlantılı videon için sade bir plan.",
     role: "creator",
+    only: "creator",
     sections: [
       { heading: "Ürünü kitlene göre seç", text: "Zaten konuştuğun konuya uyan bir ürünle başla. Kamp videoları çekiyorsan katlanır bir sandalye, izleyicine alakasız bir kozmetik ürününden daha kolay anlatılır." },
       { heading: "İlk saniyede soruyu sor", text: "“Bu sandalye sırt çantasına sığar mı?” gibi bir soruyla aç ve cevabı hemen kamerada göster. Uzun tanıtım cümlelerini sona bırak ya da hiç kullanma." },
       { heading: "Doğru ürünü bağla", text: "Videoda gösterdiğin model ile bağladığın ürün aynı olmalı. Denemediğin bir özellik için söz verme ve iş birliğini açıkça belirt." },
-      { heading: "Komisyon ne zaman oluşur?", text: "İzlenme tek başına komisyon getirmez. Bağlantından uygun bir satın alma yapılması gerekir; oran ve koşullar kampanyaya göre değişir. Marka tarafının neye hazırlandığını [satıcı rehberinde](/blog/satici-basvurusu-oncesi-hazirlik) okuyabilirsin." },
+      { heading: "Komisyon ne zaman oluşur?", text: "İzlenme tek başına komisyon getirmez. Bağlantından uygun bir satın alma yapılması gerekir; oran ve koşullar kampanyaya göre değişir. Marka tarafının neye hazırlandığını [marka rehberinde](/blog/satici-basvurusu-oncesi-hazirlik) okuyabilirsin." },
     ],
     source: { label: "TikTok Shop, creator uygunluk koşulları (ABD)", url: "https://seller-us.tiktok.com/university/essay?knowledge_id=6939143037667118&lang=en" },
     published: "2026-12-26",
