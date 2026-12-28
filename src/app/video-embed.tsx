@@ -15,7 +15,7 @@ export function VideoEmbed({ title, channel, youtubeId }: Props) {
 
   if (youtubeId && playing) {
     return (
-      <div className="mt-4 aspect-video overflow-hidden rounded-2xl bg-night">
+      <div className="mt-4 aspect-video overflow-hidden bg-paper">
         <iframe
           className="size-full"
           src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
@@ -34,19 +34,19 @@ export function VideoEmbed({ title, channel, youtubeId }: Props) {
 
   const face = (
     <>
-      <span className="absolute top-3 left-3 rounded-full bg-night/80 px-3 py-1 text-[0.65rem] font-bold text-snow">
+      <span className="absolute top-3 left-3 bg-paper px-3 py-1 text-xs font-bold text-ink">
         {channel}
       </span>
       {!youtubeId && (
         <span
-          className={`font-display font-extrabold max-w-md text-center text-2xl leading-tight md:text-3xl`}
+          className={`font-display uppercase max-w-md text-center text-2xl leading-tight md:text-3xl`}
         >
           {title}
         </span>
       )}
       <span
         aria-hidden="true"
-        className="absolute right-4 bottom-4 grid size-12 place-items-center rounded-full bg-accent text-lg text-night shadow-[-3px_0_0_var(--color-cyan),3px_0_0_var(--color-pink)] transition-transform group-hover/video:scale-125"
+        className="absolute right-4 bottom-4 grid size-12 place-items-center bg-accent text-lg text-ink transition-transform group-hover/video:scale-125"
       >
         ▶
       </span>
@@ -54,7 +54,7 @@ export function VideoEmbed({ title, channel, youtubeId }: Props) {
   );
 
   const box =
-    "group/video relative mt-4 grid aspect-video w-full place-items-center overflow-hidden rounded-2xl border border-line bg-raised bg-cover bg-center p-5 text-snow";
+    "group/video relative mt-4 grid aspect-video w-full place-items-center overflow-hidden border-2 border-ink bg-paper bg-cover bg-center p-5 text-ink";
 
   if (!youtubeId) return <div className={box}>{face}</div>;
 

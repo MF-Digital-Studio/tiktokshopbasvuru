@@ -24,7 +24,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className={`${fontVariables} antialiased`} data-scroll-behavior="smooth">
       <body className="font-sans">
-        <div aria-hidden="true" className="progress pointer-events-none fixed inset-x-0 top-0 z-[60] h-1 scale-x-0 bg-gradient-to-r from-cyan to-pink" />
         <Fx />
         {children}
         <Consent />

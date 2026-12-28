@@ -18,14 +18,14 @@ const accent: Record<FormType, string> = {
 const CONFETTI = [
   { x: -150, y: -90, r: 200, c: "bg-pink", s: "size-3" },
   { x: 140, y: -110, r: -160, c: "bg-cyan", s: "size-4 rounded-sm" },
-  { x: -90, y: -150, r: 120, c: "bg-snow", s: "size-2" },
+  { x: -90, y: -150, r: 120, c: "bg-ink", s: "size-2" },
   { x: 70, y: -160, r: -240, c: "bg-pink", s: "size-2.5 rounded-sm" },
-  { x: 200, y: -30, r: 180, c: "bg-snow", s: "size-3" },
+  { x: 200, y: -30, r: 180, c: "bg-ink", s: "size-3" },
   { x: -200, y: -20, r: -120, c: "bg-cyan", s: "size-3" },
   { x: -120, y: 40, r: 260, c: "bg-cyan", s: "size-2.5 rounded-sm" },
   { x: 150, y: 50, r: -200, c: "bg-pink", s: "size-3" },
   { x: 20, y: -130, r: 90, c: "bg-cyan", s: "size-2" },
-  { x: -40, y: 70, r: -90, c: "bg-snow", s: "size-2.5 rounded-sm" },
+  { x: -40, y: 70, r: -90, c: "bg-ink", s: "size-2.5 rounded-sm" },
 ];
 
 const NEXT_STEPS = [
@@ -54,7 +54,7 @@ function noticeLink(label: string) {
       href="/gizlilik"
       target="_blank"
       rel="noopener"
-      className="font-bold text-accent underline underline-offset-2"
+      className="font-bold underline decoration-(--accent) decoration-4 underline-offset-2"
     >
       {label}
     </a>
@@ -91,11 +91,11 @@ export function SlipForm({ type, onClose }: Props) {
   }, [state.status, type]);
 
   return (
-    <div className="relative mx-auto w-full max-w-2xl px-5 pt-4 pb-10 md:py-12">
+    <div className="relative mx-auto w-full max-w-3xl px-5 pt-4 pb-10 md:py-12">
       <button
         type="button"
         onClick={onClose}
-        className="sticky top-3 z-10 mb-4 ml-auto block min-h-11 cursor-pointer rounded-full border border-line bg-raised px-5 text-sm font-bold transition-colors hover:border-accent hover:text-accent md:static md:mb-6 md:ml-0"
+        className="sticky top-3 z-10 mb-4 ml-auto block min-h-11 cursor-pointer border-2 border-ink bg-paper px-5 text-sm font-bold transition-colors hover:bg-ink hover:text-paper md:static md:mb-6 md:ml-0"
       >
         ← {formCopy.back}
       </button>
@@ -109,7 +109,7 @@ export function SlipForm({ type, onClose }: Props) {
         >
           <div className="relative inline-block">
             <p
-              className="done-stamp glitch font-display text-5xl font-extrabold md:text-7xl"
+              className="done-stamp font-display text-5xl uppercase md:text-7xl"
             >
               {formCopy.successTitle}
             </p>
@@ -154,7 +154,7 @@ export function SlipForm({ type, onClose }: Props) {
             {NEXT_STEPS.map((step, i) => (
               <li key={step} className="flex items-center gap-3 text-sm font-medium">
                 <span
-                  className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-extrabold text-night ${accent[type]}`}
+                  className={`grid size-7 shrink-0 place-items-center text-xs font-extrabold text-ink ${accent[type]}`}
                 >
                   {i + 1}
                 </span>
@@ -192,30 +192,30 @@ export function SlipForm({ type, onClose }: Props) {
             <h2
               ref={headingRef}
               tabIndex={-1}
-              className="font-display text-2xl leading-tight font-extrabold outline-none [text-shadow:-3px_0_var(--color-cyan),3px_0_var(--color-pink)] md:text-4xl"
+              className="font-display text-5xl leading-[1.12] uppercase outline-none md:text-7xl"
             >
               {def.title}
             </h2>
-            <p className="mt-3 text-sm text-muted">{def.intro}</p>
+            <p className="mt-3 text-sm text-grey">{def.intro}</p>
           </div>
 
-          <p className="text-xs text-muted">
+          <p className="text-xs text-grey">
             <span aria-hidden="true">*</span> işaretli alanlar zorunludur.
           </p>
 
           {def.sections.map((section, i) => (
-            <div key={section.title ?? i} className="grid gap-5 rounded-3xl border border-line bg-surface p-4 md:p-6">
+            <div key={section.title ?? i} className="grid gap-5 border-t-2 border-ink pt-6">
               {section.title && (
                 <div>
-                  <h3 className="flex items-center gap-3 font-display text-base font-extrabold md:text-lg">
+                  <h3 className="flex items-center gap-3 font-display text-2xl uppercase md:text-3xl">
                     <span
-                      className={`grid size-8 shrink-0 place-items-center rounded-full text-sm text-night ${accent[type]}`}
+                      className={`grid size-8 shrink-0 place-items-center border-2 border-ink text-sm text-ink ${accent[type]}`}
                     >
                       {i + 1}
                     </span>
                     {section.title}
                   </h3>
-                  {section.note && <p className="mt-2 text-sm text-muted">{section.note}</p>}
+                  {section.note && <p className="mt-2 text-sm text-grey">{section.note}</p>}
                 </div>
               )}
               <div
@@ -229,7 +229,7 @@ export function SlipForm({ type, onClose }: Props) {
           ))}
 
           {state.status === "error" && (
-            <p role="alert" className="inline-block rounded-xl bg-pink px-4 py-2 text-sm font-bold text-night">
+            <p role="alert" className="inline-block bg-pink px-4 py-2 text-sm font-bold text-ink">
               {state.message}
             </p>
           )}

@@ -35,7 +35,7 @@ function linked(text: string) {
   return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part, i) => {
     const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     return match ? (
-      <Link key={i} href={match[2]} className="font-bold text-cyan underline underline-offset-4">
+      <Link key={i} href={match[2]} className="font-bold underline decoration-pink decoration-4 underline-offset-4">
         {match[1]}
       </Link>
     ) : (
@@ -68,20 +68,20 @@ export default async function BlogPost({ params }: Props) {
       <SiteHeader />
       <main>
         <article className="mx-auto max-w-3xl px-5 pt-14">
-          <Link href="/blog" className="text-sm font-bold text-muted hover:text-snow">
+          <Link href="/blog" className="text-sm font-bold text-grey hover:text-ink">
             ← Tüm yazılar
           </Link>
-          <p className="mt-8 text-xs font-extrabold tracking-[0.2em] text-pink uppercase">{post.tag}</p>
-          <h1 className="mt-3 font-display text-[clamp(1.8rem,4.5vw,3rem)] leading-[1.15] font-extrabold tracking-tight">{post.title}</h1>
-          <p className="mt-5 text-lg text-muted">{post.text}</p>
-          <div className="mt-10 rounded-3xl border border-line bg-surface p-6 md:p-10">
+          <p className="mt-8 text-xs font-extrabold tracking-[0.2em] uppercase">{post.tag}</p>
+          <h1 className="mt-3 font-display text-[clamp(1.8rem,4.5vw,3rem)] leading-[1.15] uppercase tracking-tight">{post.title}</h1>
+          <p className="mt-5 text-lg text-grey">{post.text}</p>
+          <div className="mt-10 border-2 border-ink bg-paper p-6 md:p-10">
             {post.sections.map((s) => (
               <section key={s.heading} className="mb-8 last:mb-0">
-                <h2 className="font-display text-lg leading-snug font-extrabold">{s.heading}</h2>
-                <p className="mt-3 leading-relaxed text-muted">{linked(s.text)}</p>
+                <h2 className="font-display text-lg leading-snug uppercase">{s.heading}</h2>
+                <p className="mt-3 leading-relaxed text-grey">{linked(s.text)}</p>
               </section>
             ))}
-            <p className="mt-8 border-t border-line pt-4 text-sm text-muted">
+            <p className="mt-8 border-t-2 border-ink pt-4 text-sm text-grey">
               Kaynak:{" "}
               <a href={post.source.url} target="_blank" rel="noopener" className="underline underline-offset-4">
                 {post.source.label}
@@ -94,7 +94,7 @@ export default async function BlogPost({ params }: Props) {
           </Link>
         </article>
         <aside className="mx-auto max-w-6xl px-5 pt-20">
-          <h2 className="mb-6 font-display text-2xl font-extrabold">Diğer yazılar</h2>
+          <h2 className="mb-6 font-display text-2xl uppercase">Diğer yazılar</h2>
           <PostList posts={posts.filter((p) => p.slug !== post.slug)} />
         </aside>
       </main>

@@ -6,8 +6,8 @@ export default function NotFound() {
     <>
       <SiteHeader />
       <main className="mx-auto max-w-2xl px-5 pt-20 text-center">
-        <p className="glitch font-display text-7xl font-extrabold">404</p>
-        <h1 className="mt-8 font-display text-2xl font-extrabold">Bu video akıştan kaldırılmış.</h1>
+        <p className="font-display text-7xl uppercase">404</p>
+        <h1 className="mt-8 font-display text-2xl uppercase">Bu video akıştan kaldırılmış.</h1>
         <Link href="/" className="btn mt-8">
           Ana sayfaya dön
         </Link>

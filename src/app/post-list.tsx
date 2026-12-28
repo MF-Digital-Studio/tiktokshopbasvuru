@@ -3,20 +3,17 @@ import type { Post } from "@/content/site";
 
 export function PostList({ posts, itemClass }: { posts: Post[]; itemClass?: (post: Post) => string }) {
   return (
-    <div className="grid gap-5 md:grid-cols-3">
+    <div className="border-b-2 border-ink">
       {posts.map((post) => (
         <Link
           key={post.slug}
           href={`/blog/${post.slug}`}
-          data-fx="tilt"
-          className={`card tilt reveal group flex flex-col p-7 ${post.role === "brand" ? "accent-pink" : "accent-cyan"} ${itemClass?.(post) ?? ""}`}
+          className={`flood group grid gap-2 border-t-2 border-ink py-7 md:grid-cols-[10rem_1fr_1fr_3rem] md:items-center md:gap-8 md:px-4 ${post.role === "brand" ? "accent-pink" : "accent-cyan"} ${itemClass?.(post) ?? ""}`}
         >
-          <span className="text-xs font-extrabold tracking-[0.2em] text-accent uppercase">{post.tag}</span>
-          <h3 className="mt-4 font-display text-lg leading-snug font-extrabold">{post.title}</h3>
-          <p className="mt-3 text-sm leading-relaxed text-muted">{post.text}</p>
-          <span className="mt-auto pt-6 text-sm font-extrabold">
-            Oku <span className="inline-block text-accent transition-transform group-hover:translate-x-2">→</span>
-          </span>
+          <span className="font-bold">{post.tag}</span>
+          <h3 className="font-display text-2xl leading-[1.2] uppercase md:text-3xl">{post.title}</h3>
+          <p className="leading-relaxed">{post.text}</p>
+          <span aria-hidden="true" className="text-3xl transition-transform group-hover:translate-x-2">→</span>
         </Link>
       ))}
     </div>

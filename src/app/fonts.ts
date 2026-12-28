@@ -1,6 +1,6 @@
-import { Manrope, Unbounded } from "next/font/google";
+import { Anton, Archivo } from "next/font/google";
 
-const display = Unbounded({ subsets: ["latin", "latin-ext"], variable: "--font-display-face" });
-const body = Manrope({ subsets: ["latin", "latin-ext"], variable: "--font-body" });
+const display = Anton({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-display-face" });
+const body = Archivo({ subsets: ["latin", "latin-ext"], variable: "--font-body" });
 
 export const fontVariables = `${display.variable} ${body.variable}`;

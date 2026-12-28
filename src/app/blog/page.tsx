@@ -18,8 +18,8 @@ export default function BlogIndex() {
     <>
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-5 pt-16">
-        <h1 className="gradient-text font-display text-3xl font-extrabold tracking-tight md:text-5xl">Rehber yazıları</h1>
-        <p className="mt-4 mb-10 text-lg text-muted">{description}</p>
+        <h1 className="font-display text-3xl uppercase tracking-tight md:text-5xl">Rehber yazıları</h1>
+        <p className="mt-4 mb-10 text-lg text-grey">{description}</p>
         <PostList posts={posts} />
       </main>
       <SiteFooter />
