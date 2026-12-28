@@ -1,10 +1,10 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type MouseEventHandler } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormType } from "@/content/forms";
 import { En } from "./en";
 import { chooseRole, isHomeReload } from "./home-content";
-import { Scene3D } from "./scene3d";
+import { Particles } from "./particles";
 import { SlipForm } from "./slip-form";
 
 type Props = {
@@ -20,66 +20,6 @@ const CLOSE_MS = 450;
 
 const accent: Record<FormType, string> = { brand: "accent-pink", creator: "accent-cyan" };
 
-const variants: { key: FormType; label: string; note: string }[] = [
-  { key: "brand", label: "Marka", note: "Ürün satacağım" },
-  { key: "creator", label: "Creator", note: "Video çekeceğim" },
-];
-
-const flow = ["Başvurunu inceliyoruz", "Sana e-postayla dönüyoruz", "İlk adımı birlikte planlıyoruz"];
-
-/** "Ürün görseli": 3D sahne ve üstünde sohbet. Cevap seçmek sahneyi ve sağdaki seçimi değiştirir. */
-function Stage({
-  choice,
-  replies,
-  onPick,
-  onApply,
-}: {
-  choice: FormType | null;
-  replies: Record<FormType, string>;
-  onPick: (type: FormType) => void;
-  onApply: MouseEventHandler<HTMLButtonElement>;
-}) {
-  return (
-    <div className={`flex h-full flex-col ${choice ? accent[choice] : ""}`}>
-      <div className="relative min-h-[21rem] flex-1 md:min-h-[30rem]">
-        <Scene3D focus={choice} />
-      </div>
-      <div aria-live="polite" className="relative mx-auto flex w-full max-w-lg flex-col gap-2.5 rounded-3xl bg-soft p-4 text-[0.95rem]">
-        <p className="bubble">Selam, TikTok Shop’ta ne yapmak istiyorsun?</p>
-        {choice ? (
-          <Fragment key={choice}>
-            <p className="bubble bubble-me">{replies[choice]}</p>
-            <p className="bubble" style={{ animationDelay: "0.3s" }}>
-              Süper. Formu şimdi açabilirim, istersen önce detaylara bak.
-            </p>
-            <div className="mt-1 flex flex-wrap justify-end gap-2">
-              <button type="button" onClick={onApply} className="btn !min-h-11 text-sm">
-                Formu aç
-              </button>
-              <button type="button" onClick={() => chooseRole(choice)} className="min-h-11 cursor-pointer rounded-xl bg-paper px-4 text-sm font-bold transition-colors hover:bg-ink hover:text-paper">
-                Detayları göster ↓
-              </button>
-            </div>
-          </Fragment>
-        ) : (
-          <div className="flex flex-wrap justify-end gap-2">
-            {variants.map((v) => (
-              <button
-                key={v.key}
-                type="button"
-                onClick={() => onPick(v.key)}
-                className={`${accent[v.key]} min-h-11 cursor-pointer rounded-full border-2 border-accent bg-paper px-5 text-sm font-bold transition-[translate,background-color] hover:-translate-y-0.5 hover:bg-accent`}
-              >
-                {replies[v.key]}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
 export function ApplyHero({
   titleStart,
   titleEnd,
@@ -92,24 +32,8 @@ export function ApplyHero({
   const lastTrigger = useRef<HTMLElement | null>(null);
   // Form açıkken eklenen geçmiş kaydı: telefonun geri tuşu siteden çıkmak yerine formu kapatır.
   const inHistory = useRef(false);
-  // Sohbette ya da seçim düğmelerinde işaretlenen taraf (form açık olmasa da).
-  const [picked, setPicked] = useState<FormType | null>(null);
-  const [nudge, setNudge] = useState(0);
-
-  // Sayfanın aşağısındaki seçim ve paylaşılan "#marka / #creator" bağlantıları yukarıyı da günceller.
-  useEffect(() => {
-    const onChoose = (e: Event) => setPicked((e as CustomEvent<FormType>).detail);
-    window.addEventListener("choose-role", onChoose);
-    const id = window.setTimeout(() => {
-      if (isHomeReload()) return;
-      if (window.location.hash === "#marka") setPicked("brand");
-      if (window.location.hash === "#creator") setPicked("creator");
-    }, 0);
-    return () => {
-      window.clearTimeout(id);
-      window.removeEventListener("choose-role", onChoose);
-    };
-  }, []);
+  // Üzerine gelinen taraf: nokta sahnesi o şekle dönüşür.
+  const [hover, setHover] = useState<FormType | null>(null);
 
   useEffect(() => {
     if (!closing) return;
@@ -202,75 +126,44 @@ export function ApplyHero({
 
   return (
     <div className="relative flex flex-1 flex-col ">
-      <div inert={locked} className="mx-auto grid w-full max-w-7xl gap-8 px-5 pt-6 pb-12 lg:grid-cols-[1.25fr_1fr] lg:gap-10 lg:pt-8">
-        {/* Ürün bilgisi */}
-        <div className={`lg:order-2 ${picked ? accent[picked] : ""}`}>
-          <p className="text-sm font-semibold text-grey">Başvuru · TikTok Shop</p>
-          <h1 className="mt-2 text-5xl leading-[1.02] font-extrabold tracking-[-0.035em] md:text-7xl">
-            <En>{titleStart}</En> <span className="block">{titleEnd}</span>
-          </h1>
-          <p className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
-            {["Ücretsiz", "Sözleşme yok", "Bağımsız ajans sitesi"].map((t) => (
-              <span key={t} className="rounded-md bg-soft px-2.5 py-1.5">
-                {t}
-              </span>
-            ))}
-          </p>
-          <p className="mt-4 text-lg text-grey">{text}</p>
+      <div inert={locked} className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-5 pt-8 pb-6 text-center">
+        <h1 className="text-[clamp(2.4rem,6.5vw,5rem)] leading-none font-extrabold tracking-[-0.04em]">
+          <En>{titleStart}</En> {titleEnd}
+        </h1>
+        <p className="mx-auto mt-3 max-w-xl text-lg text-grey">{text}</p>
 
-          <fieldset key={nudge} className={`mt-6 ${nudge ? "nudge" : ""}`}>
-            <legend className="text-sm font-bold">Kimsin?</legend>
-            <div className="mt-2 grid grid-cols-2 gap-3">
-              {variants.map((v) => (
-                <button
-                  key={v.key}
-                  type="button"
-                  aria-pressed={picked === v.key}
-                  onClick={() => setPicked(v.key)}
-                  className={`${accent[v.key]} cursor-pointer rounded-2xl border-2 p-4 text-left transition-[translate,border-color] hover:-translate-y-0.5 hover:border-accent ${picked === v.key ? "border-accent bg-soft" : "border-line"}`}
-                >
-                  <span className="flex items-center justify-between text-lg font-extrabold">
-                    {v.label}
-                    <span aria-hidden="true" className={`size-4 rounded-full border-2 transition-colors ${picked === v.key ? "border-ink bg-accent" : "border-line"}`} />
-                  </span>
-                  <span className="text-sm text-grey">{v.note}</span>
-                </button>
-              ))}
-            </div>
-          </fieldset>
-          <p aria-live="polite" className="mt-2 min-h-5 text-sm font-bold">
-            {nudge > 0 && !picked ? "Önce Marka ya da Creator seç." : ""}
-          </p>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              if (picked) openFromDoor(picked, e.currentTarget);
-              else setNudge((n) => n + 1);
-            }}
-            className="btn mt-1 w-full !py-4 text-lg"
-          >
-            Başvur <span aria-hidden="true">→</span>
-          </button>
-
-          <p className="mt-6 text-sm font-bold">Başvurunca ne olur?</p>
-          <ol className="mt-2 divide-y divide-line border-y border-line text-sm">
-            {flow.map((t, i) => (
-              <li key={t} className="flex items-center gap-3 py-3">
-                <span className="grid size-6 place-items-center rounded-full bg-soft text-xs font-extrabold">{i + 1}</span>
-                {t}
-              </li>
-            ))}
-          </ol>
+        <div className="relative min-h-[13rem] flex-1 sm:min-h-[18rem]">
+          <Particles focus={hover} />
         </div>
 
-        <div className="lg:order-1">
-          <Stage
-            choice={picked}
-            replies={{ brand: brandCta, creator: creatorCta }}
-            onPick={setPicked}
-            onApply={(e) => picked && openFromDoor(picked, e.currentTarget)}
-          />
+        <div className="grid grid-cols-2 gap-3">
+          {(
+            [
+              { type: "brand", name: "Markayım", sub: brandCta },
+              { type: "creator", name: "Creator’ım", sub: creatorCta },
+            ] as const
+          ).map((o) => (
+            <div key={o.type} className={accent[o.type]} onPointerEnter={() => setHover(o.type)} onPointerLeave={() => setHover(null)}>
+              <button
+                type="button"
+                onClick={(ev) => openFromDoor(o.type, ev.currentTarget)}
+                onFocus={() => setHover(o.type)}
+                onBlur={() => setHover(null)}
+                className="btn h-full max-h-32 w-full !justify-between !rounded-2xl !px-4 !py-4 text-left md:!px-6 md:!py-5"
+              >
+                <span>
+                  <span className="block text-xl md:text-3xl">{o.name}</span>
+                  <span className="block text-xs font-semibold sm:text-sm">{o.sub}</span>
+                </span>
+                <span aria-hidden="true" className="hidden text-3xl sm:block">
+                  →
+                </span>
+              </button>
+              <button type="button" onClick={() => chooseRole(o.type)} className="mt-1 min-h-11 cursor-pointer text-sm font-bold underline decoration-(--accent) decoration-4 underline-offset-4">
+                Nasıl işliyor? ↓
+              </button>
+            </div>
+          ))}
         </div>
       </div>
 

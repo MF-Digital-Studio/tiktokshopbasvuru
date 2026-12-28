@@ -5,9 +5,9 @@ export const disclaimer = "Bağımsız bir başvuru sitesidir, TikTok’un resm�
 export type RoleKey = "brand" | "creator";
 
 export const hero = {
-  titleStart: "TikTok Shop",
-  titleEnd: "başvurusu",
-  text: "Marka ya da creator olarak formu doldur, sana e-postayla dönelim.",
+  titleStart: "TikTok Shop’a",
+  titleEnd: "başvur.",
+  text: "Formu doldur, sana e-postayla dönelim. Ücretsiz.",
   brandCta: "Ürünümü satacağım",
   creatorCta: "Video çekeceğim",
 };
