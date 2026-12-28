@@ -5,7 +5,7 @@ import { CookieSettingsLink } from "./consent";
 
 export function Logo() {
   return (
-    <Link href="/" className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight" aria-label={`${brand}, ana sayfa`}>
+    <Link href="/" className="group flex items-center gap-2 text-base font-extrabold tracking-tight sm:gap-2.5 sm:text-lg" aria-label={`${brand}, ana sayfa`}>
       {/* Konuşma balonu biçiminde işaret */}
       <svg viewBox="0 0 36 36" className="size-9 transition-[rotate] group-hover:-rotate-12" aria-hidden="true">
         <path d="M6 4h24a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H16l-9 6v-6H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="var(--color-ink)" />
@@ -20,14 +20,15 @@ export function Logo() {
 export function SiteHeader() {
   return (
     <header className="border-b border-line">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 py-2 sm:gap-x-6 sm:py-3">
         <Logo />
         <nav className="flex flex-wrap items-center text-sm font-bold">
-          <Link href="/blog" className="rounded-lg px-3 py-2 transition-colors hover:bg-soft">
+          <Link href="/blog" className="rounded-lg px-2 py-2 transition-colors hover:bg-soft sm:px-3">
             Blog
           </Link>
-          <Link href="/#sss" className="rounded-lg px-3 py-2 transition-colors hover:bg-soft">
-            Sık sorulanlar
+          <Link href="/#sss" className="rounded-lg px-2 py-2 transition-colors hover:bg-soft sm:px-3">
+            <span className="sm:hidden">SSS</span>
+            <span className="hidden sm:inline">Sık sorulanlar</span>
           </Link>
         </nav>
       </div>

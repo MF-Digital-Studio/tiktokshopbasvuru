@@ -34,6 +34,8 @@ export function ApplyHero({
   const inHistory = useRef(false);
   // Üzerine gelinen taraf: nokta sahnesi o şekle dönüşür.
   const [hover, setHover] = useState<FormType | null>(null);
+  // Mobilde hikâyesi oynayan ve başvurulacak taraf.
+  const [side, setSide] = useState<FormType>("brand");
 
   useEffect(() => {
     if (!closing) return;
@@ -126,17 +128,41 @@ export function ApplyHero({
 
   return (
     <div className="relative flex flex-1 flex-col ">
-      <div inert={locked} className="flex w-full flex-1 flex-col pt-8 pb-6 text-center">
+      <div inert={locked} className="flex w-full flex-1 flex-col pt-4 pb-2 text-center sm:pt-8 sm:pb-6">
         <h1 className="text-[clamp(2.4rem,6.5vw,5rem)] px-5 leading-none font-extrabold tracking-[-0.04em]">
           <En>{titleStart}</En> {titleEnd}
         </h1>
-        <p className="mx-auto mt-3 max-w-xl px-5 text-lg text-grey">{text}</p>
+        <p className="mx-auto mt-2 max-w-xl px-5 text-base text-grey sm:mt-3 sm:text-lg">{text}</p>
 
-        <div className="relative min-h-[17rem] flex-1 sm:min-h-[22rem]">
-          <Particles focus={hover} />
+        <div role="group" aria-label="Kimsin?" className="mx-5 mt-3 grid grid-cols-2 gap-1 rounded-full bg-soft p-1 sm:hidden">
+          {(["brand", "creator"] as const).map((type) => (
+            <button
+              key={type}
+              type="button"
+              aria-pressed={side === type}
+              onClick={() => setSide(type)}
+              className={`min-h-11 cursor-pointer rounded-full text-base font-extrabold transition-colors ${accent[type]} ${side === type ? "bg-accent" : "text-grey"}`}
+            >
+              {type === "brand" ? "Markayım" : "Creator’ım"}
+            </button>
+          ))}
         </div>
 
-        <div className="mx-auto grid w-full max-w-5xl grid-cols-2 gap-3 px-5">
+        <div className="relative min-h-[14rem] flex-1 sm:min-h-[22rem]">
+          <Particles focus={hover} mobileSide={side} />
+        </div>
+
+        {/* Mobil: seçili tarafa tek büyük düğme */}
+        <div className={`mt-3 px-5 sm:hidden ${accent[side]}`}>
+          <button type="button" onClick={(ev) => openFromDoor(side, ev.currentTarget)} className="btn w-full !rounded-2xl !py-4 text-lg">
+            {side === "brand" ? "Marka olarak başvur" : "Creator olarak başvur"} <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" onClick={() => chooseRole(side)} className="mt-1 min-h-11 cursor-pointer text-sm font-bold underline decoration-(--accent) decoration-4 underline-offset-4">
+            Nasıl işliyor? ↓
+          </button>
+        </div>
+
+        <div className="mx-auto hidden w-full max-w-5xl grid-cols-2 gap-3 px-5 sm:grid">
           {(
             [
               { type: "brand", name: "Markayım", sub: brandCta },

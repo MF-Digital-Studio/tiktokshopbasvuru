@@ -47,15 +47,19 @@ function sample(scene: Scene, step: number) {
  * İkiye bölünmüş nokta sahnesi: solda marka, sağda creator. Yaklaşılan taraf büyür
  * ve hikâyesini sahne sahne oynatır. Dar ekranda tek taraf görünür.
  */
-export function Particles({ focus }: { focus: FormType | null }) {
+export function Particles({ focus, mobileSide }: { focus: FormType | null; mobileSide: FormType }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const focusRef = useRef(focus);
+  const mobileRef = useRef(mobileSide);
+  // Mobilde adım çubuğu ve kaydırma, çizim döngüsündeki sahneyi seçer.
+  const jumpRef = useRef<(step: number) => void>(() => {});
   const [label, setLabel] = useState<{ side: FormType | null; step: number }>({ side: null, step: 0 });
   const [narrow, setNarrow] = useState(false);
 
   useEffect(() => {
     focusRef.current = focus;
-  }, [focus]);
+    mobileRef.current = mobileSide;
+  }, [focus, mobileSide]);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -102,9 +106,8 @@ export function Particles({ focus }: { focus: FormType | null }) {
       const steps = last ? Math.min(40, Math.max(1, Math.round((now - last) / 16.7))) : 1;
       last = now;
       const single = small.matches;
-      let next = focusRef.current ?? near;
-      // Dar ekranda seçim yoksa iki hikâye sırayla oynar.
-      if (single && !next) next = SIDES[Math.floor(now / (SCENE_MS * 3)) % 2];
+      // Dar ekranda taraf yalnızca üstteki sekmeden seçilir.
+      const next = single ? mobileRef.current : (focusRef.current ?? near);
       if (next !== active) {
         active = next;
         since = now;
@@ -142,9 +145,9 @@ export function Particles({ focus }: { focus: FormType | null }) {
         const left = single || side === 0 ? 0 : w * split;
         const width = single ? w : side === 0 ? w * split : w * (1 - split);
         // Alttaki yazı için yer bırak.
-        const size = Math.min(width * 0.86, h - 56, 460);
+        const size = Math.min(width * 0.86, h - (single ? 64 : 56), 460);
         const ox = left + (width - size) / 2;
-        const oy = (h - 44 - size) / 2;
+        const oy = (h - (single ? 56 : 44) - size) / 2;
         const radius = Math.max(1.3, (size / GRID) * step * 0.47);
         const offsets = target.scene.layers.map((l) => (l.move && !still ? l.move(now / 1000) : [0, 0]));
         const paths = COLORS.map(() => new Path2D());
@@ -194,6 +197,20 @@ export function Particles({ focus }: { focus: FormType | null }) {
     function start() {
       if (!frame && visible) frame = requestAnimationFrame(draw);
     }
+    jumpRef.current = (to) => {
+      since = performance.now() - ((to + 3) % 3) * SCENE_MS;
+      lastLabel = "";
+      start();
+    };
+    let swipeFrom: number | null = null;
+    function release(e: PointerEvent) {
+      if (swipeFrom === null) return;
+      const moved = e.clientX - swipeFrom;
+      swipeFrom = null;
+      if (!small.matches || Math.abs(moved) < 40) return;
+      const current = Math.floor((performance.now() - since) / SCENE_MS) % 3;
+      jumpRef.current(current + (moved < 0 ? 1 : -1));
+    }
     function move(e: PointerEvent) {
       const box = canvas!.getBoundingClientRect();
       mouse.x = e.clientX - box.left;
@@ -210,6 +227,7 @@ export function Particles({ focus }: { focus: FormType | null }) {
       start();
     }
     function burst(e: PointerEvent) {
+      swipeFrom = e.clientX;
       move(e);
       for (const { dots } of groups) {
         for (const d of dots) {
@@ -242,6 +260,7 @@ export function Particles({ focus }: { focus: FormType | null }) {
     canvas.addEventListener("pointermove", move, { passive: true });
     canvas.addEventListener("pointerleave", leave);
     canvas.addEventListener("pointerdown", burst);
+    canvas.addEventListener("pointerup", release);
     window.addEventListener("resize", onResize);
     start();
 
@@ -251,6 +270,7 @@ export function Particles({ focus }: { focus: FormType | null }) {
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerleave", leave);
       canvas.removeEventListener("pointerdown", burst);
+      canvas.removeEventListener("pointerup", release);
       window.removeEventListener("resize", onResize);
     };
   }, []);
@@ -268,13 +288,29 @@ export function Particles({ focus }: { focus: FormType | null }) {
   return (
     <>
       <canvas ref={ref} aria-hidden="true" className="absolute inset-0 size-full cursor-crosshair touch-pan-y" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-2 flex items-end text-sm font-extrabold md:text-base">
-        {(narrow ? [label.side ?? "brand"] : SIDES).map((side) => (
-          <p key={side} className="flex-1 px-3 text-center">
-            {caption(side)}
+      {narrow ? (
+        // Mobil: adım çubuğu dokunulabilir, altında o adımın yazısı.
+        <div className="absolute inset-x-0 bottom-0 px-5">
+          <div className="mx-auto flex max-w-xs gap-1.5">
+            {[0, 1, 2].map((i) => (
+              <button key={i} type="button" aria-label={`${i + 1}. adım`} aria-current={label.step === i} onClick={() => jumpRef.current(i)} className="flex-1 cursor-pointer py-2">
+                <span className={`block h-1.5 rounded-full ${i <= label.step ? (mobileSide === "brand" ? "bg-pink" : "bg-cyan") : "bg-line"}`} />
+              </button>
+            ))}
+          </div>
+          <p aria-live="polite" className="min-h-6 text-sm font-extrabold">
+            {stories[mobileSide][label.step].caption}
           </p>
-        ))}
-      </div>
+        </div>
+      ) : (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-2 flex items-end text-base font-extrabold">
+          {SIDES.map((side) => (
+            <p key={side} className="flex-1 px-3 text-center">
+              {caption(side)}
+            </p>
+          ))}
+        </div>
+      )}
     </>
   );
 }
