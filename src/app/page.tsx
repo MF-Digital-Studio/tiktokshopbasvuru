@@ -11,8 +11,8 @@ import { RoleExplainer } from "./role-explainer";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const h2 = "font-display text-[clamp(2.6rem,6vw,5rem)] leading-[1.12] uppercase";
-const section = "mx-auto max-w-7xl scroll-mt-6 px-5 pt-24";
+const h2 = "text-3xl leading-tight font-extrabold tracking-tight md:text-4xl";
+const section = "mx-auto max-w-6xl scroll-mt-6 px-5 pt-20";
 
 // Yalnızca bir tarafı ilgilendiren yazılar diğer seçimde gizlenir.
 const onlyFor: Record<RoleKey, string> = {
@@ -48,7 +48,7 @@ export default function Home() {
             </section>
 
             <section id="blog" className={section}>
-              <h2 className={`${h2} mb-10`}>Rehber yazıları</h2>
+              <h2 className={`${h2} mb-10`}>Bunlar da ilgini çekebilir</h2>
               <PostList posts={posts} itemClass={(post) => (post.only ? onlyFor[post.only] : "")} />
               <Link href="/blog" className="mt-8 inline-block font-bold underline decoration-pink decoration-4 underline-offset-4">
                 Tüm rehber yazıları
@@ -57,15 +57,15 @@ export default function Home() {
           </div>
 
         <section id="sss" tabIndex={-1} className={`${section} outline-none`}>
-          <h2 className={`${h2} mb-10`}>Sık sorulanlar</h2>
-          <div className="border-b-2 border-ink">
+          <h2 className={`${h2} mb-10`}>Soru &amp; cevap</h2>
+          <div className="mx-auto max-w-3xl rounded-3xl bg-soft p-3 md:p-6">
             {faq.map(({ q, a }) => (
-              <details key={q} className="group border-t-2 border-ink">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-bold md:text-2xl">
+              <details key={q} className="group py-1.5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 ml-auto w-fit max-w-[92%] rounded-[1.25rem_1.25rem_0.35rem_1.25rem] bg-ink px-4 py-3 font-bold text-paper transition-[translate] hover:-translate-y-0.5">
                   {q}
-                  <span className="grid size-10 shrink-0 place-items-center border-2 border-ink text-2xl transition-[rotate,background-color] duration-300 group-open:rotate-45 group-open:bg-pink group-hover:bg-cyan">+</span>
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-paper text-lg leading-none text-ink transition-[rotate,background-color] duration-300 group-open:rotate-45 group-open:bg-pink group-hover:bg-cyan">+</span>
                 </summary>
-                <p className="max-w-2xl pb-6 leading-relaxed">{a}</p>
+                <p className="mt-2 w-fit max-w-[85%] rounded-[1.25rem_1.25rem_1.25rem_0.35rem] bg-paper px-4 py-3 leading-relaxed shadow-sm">{a}</p>
               </details>
             ))}
           </div>

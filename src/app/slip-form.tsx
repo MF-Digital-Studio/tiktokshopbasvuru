@@ -91,11 +91,11 @@ export function SlipForm({ type, onClose }: Props) {
   }, [state.status, type]);
 
   return (
-    <div className="relative mx-auto w-full max-w-3xl px-5 pt-4 pb-10 md:py-12">
+    <div className="relative mx-auto w-full max-w-2xl px-5 pt-4 pb-10 md:py-12">
       <button
         type="button"
         onClick={onClose}
-        className="sticky top-3 z-10 mb-4 ml-auto block min-h-11 cursor-pointer border-2 border-ink bg-paper px-5 text-sm font-bold transition-colors hover:bg-ink hover:text-paper md:static md:mb-6 md:ml-0"
+        className="sticky top-3 z-10 mb-4 ml-auto block min-h-11 cursor-pointer rounded-xl border border-line bg-paper px-5 text-sm font-bold transition-colors hover:bg-ink hover:text-paper md:static md:mb-6 md:ml-0"
       >
         ← {formCopy.back}
       </button>
@@ -109,7 +109,7 @@ export function SlipForm({ type, onClose }: Props) {
         >
           <div className="relative inline-block">
             <p
-              className="done-stamp font-display text-5xl uppercase md:text-7xl"
+              className="done-stamp text-5xl font-extrabold tracking-tight md:text-7xl"
             >
               {formCopy.successTitle}
             </p>
@@ -192,7 +192,7 @@ export function SlipForm({ type, onClose }: Props) {
             <h2
               ref={headingRef}
               tabIndex={-1}
-              className="font-display text-5xl leading-[1.12] uppercase outline-none md:text-7xl"
+              className="text-5xl font-extrabold tracking-tight outline-none md:text-7xl"
             >
               {def.title}
             </h2>
@@ -204,12 +204,12 @@ export function SlipForm({ type, onClose }: Props) {
           </p>
 
           {def.sections.map((section, i) => (
-            <div key={section.title ?? i} className="grid gap-5 border-t-2 border-ink pt-6">
+            <div key={section.title ?? i} className="grid gap-5 border-t border-line pt-6">
               {section.title && (
                 <div>
-                  <h3 className="flex items-center gap-3 font-display text-2xl uppercase md:text-3xl">
+                  <h3 className="flex items-center gap-3 text-2xl font-extrabold tracking-tight md:text-3xl">
                     <span
-                      className={`grid size-8 shrink-0 place-items-center border-2 border-ink text-sm text-ink ${accent[type]}`}
+                      className={`grid size-8 shrink-0 place-items-center rounded-full text-sm text-ink ${accent[type]}`}
                     >
                       {i + 1}
                     </span>
@@ -262,7 +262,7 @@ export function SlipForm({ type, onClose }: Props) {
               onClick={(e) => {
                 if (pending) e.preventDefault();
               }}
-              className="btn w-full !py-4 font-display text-base whitespace-nowrap md:w-auto md:!px-10 md:text-lg"
+              className="btn w-full !py-4 text-base whitespace-nowrap md:w-auto md:!px-10 md:text-lg"
             >
               {pending ? formCopy.sending : formCopy.submit}
             </button>

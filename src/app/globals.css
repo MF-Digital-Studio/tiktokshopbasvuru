@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ink: #0c0c0d;
+  --color-ink: #161823;
   --color-paper: #ffffff;
-  --color-grey: #57575f;
+  --color-soft: #f4f4f6;
+  --color-line: #e4e4ea;
+  --color-grey: #5f606c;
   --color-cyan: #25f4ee;
   --color-pink: #fe2c55;
   --color-accent: var(--accent, #fe2c55);
   --font-sans: var(--font-body);
-  --font-display: var(--font-display-face);
 }
 
 html {
@@ -21,11 +22,6 @@ body {
   color: var(--color-ink);
 }
 
-::selection {
-  background: var(--color-cyan);
-  color: var(--color-ink);
-}
-
 :focus-visible {
   outline: 3px solid var(--color-ink);
   outline-offset: 3px;
@@ -35,58 +31,57 @@ body {
   .accent-pink { --accent: #fe2c55; }
   .accent-cyan { --accent: #25f4ee; }
 
-  /* Fosforlu kalem: başlığın altına renk bandı */
-  .mark {
-    background: linear-gradient(transparent 62%, var(--accent, #fe2c55) 62% 92%, transparent 92%);
-  }
-
-  /* Üzerine gelince soldan dolan zemin */
-  .flood {
-    background-image: linear-gradient(var(--accent, #fe2c55), var(--accent, #fe2c55));
-    background-repeat: no-repeat;
-    background-size: 0% 100%;
-    transition: background-size 0.45s cubic-bezier(0.7, 0, 0.2, 1);
-  }
-  .flood:hover, .flood:focus-within, .flood:focus-visible { background-size: 100% 100%; }
-
   .btn {
     display: inline-flex;
     min-height: 3rem;
     cursor: pointer;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
-    border: 2px solid var(--color-ink);
-    padding: 0.6rem 1.4rem;
+    gap: 0.6rem;
+    border-radius: 0.75rem;
+    padding: 0.65rem 1.4rem;
     font-weight: 800;
     color: var(--color-ink);
-    background-color: var(--color-paper);
-    background-image: linear-gradient(var(--accent, #fe2c55), var(--accent, #fe2c55));
-    background-repeat: no-repeat;
-    background-position: bottom;
-    background-size: 100% 100%;
-    transition: background-size 0.25s, color 0.25s;
+    background: var(--accent, #fe2c55);
+    transition: translate 0.2s, box-shadow 0.2s;
   }
   .btn:hover {
-    background-color: var(--color-ink);
-    color: var(--color-paper);
-    background-size: 100% 6px;
+    translate: 0 -2px;
+    box-shadow: 0 10px 24px -12px var(--accent, #fe2c55);
   }
+  .btn:active { translate: 0 0; }
+  .btn > span[aria-hidden] { transition: translate 0.2s; }
+  .btn:hover > span[aria-hidden] { translate: 4px 0; }
 
-  /* İmleci izleyen çizim (fx.tsx --mx/--my değerlerini yazar) */
-  .follower {
-    position: absolute;
-    left: var(--mx, 70%);
-    top: var(--my, 50%);
-    width: 11rem;
-    translate: -50% -50%;
-    rotate: 8deg;
-    scale: 0.4;
-    opacity: 0;
-    pointer-events: none;
-    transition: left 0.35s ease-out, top 0.35s ease-out, scale 0.25s, opacity 0.2s;
+  /* Sohbet balonları */
+  .bubble {
+    width: fit-content;
+    max-width: 85%;
+    border-radius: 1.25rem 1.25rem 1.25rem 0.35rem;
+    background: var(--color-paper);
+    padding: 0.7rem 1rem;
+    box-shadow: 0 1px 2px rgb(22 24 35 / 0.08);
+    animation: bubble-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
   }
-  [data-fx]:hover > .follower { opacity: 1; scale: 1; }
+  .bubble-me {
+    margin-left: auto;
+    border-radius: 1.25rem 1.25rem 0.35rem 1.25rem;
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .typing span {
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin: 0 0.12rem;
+    border-radius: 999px;
+    background: var(--color-grey);
+    animation: typing 1.2s infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.15s; }
+  .typing span:nth-child(3) { animation-delay: 0.3s; }
+
+  .nudge { animation: nudge 0.5s; }
 
   details { interpolate-size: allow-keywords; }
   details::details-content {
@@ -97,25 +92,25 @@ body {
   details[open]::details-content { height: auto; }
 }
 
-@media (hover: none), (pointer: coarse) {
-  .follower { display: none; }
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes typing {
+  0%, 60%, 100% { transform: none; opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes nudge {
+  20%, 60% { translate: -8px 0; }
+  40%, 80% { translate: 8px 0; }
 }
 
-/* Başvuru formu: seçilen tarafın rengindeki perde yukarı kalkar, altından form gelir */
+/* Başvuru formu: alttan yukarı kayan bir sayfa */
 .page-sheet {
-  animation: sheet-open 550ms cubic-bezier(0.7, 0, 0.2, 1) both;
+  animation: sheet-up 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .page-sheet[data-closing="true"] {
-  animation: sheet-close 450ms cubic-bezier(0.7, 0, 0.3, 1) both;
-}
-.page-sheet::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  pointer-events: none;
-  background: var(--accent, #fe2c55);
-  animation: curtain 900ms cubic-bezier(0.7, 0, 0.2, 1) both;
+  animation: sheet-down 450ms cubic-bezier(0.6, 0, 0.8, 0.4) both;
 }
 
 @media (max-width: 767px) {
@@ -123,27 +118,20 @@ body {
   html:has(.page-sheet) { overflow: hidden; }
 }
 
-@keyframes sheet-open {
-  from { clip-path: inset(100% 0 0 0); }
-  to { clip-path: inset(0); }
+@keyframes sheet-up {
+  from { opacity: 0; transform: translateY(60px); }
+  to { opacity: 1; transform: none; }
 }
-@keyframes sheet-close {
-  from { clip-path: inset(0); }
-  to { clip-path: inset(100% 0 0 0); }
+@keyframes sheet-down {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(60px); }
 }
-@keyframes curtain {
-  0%, 40% { transform: translateY(0); visibility: visible; }
-  100% { transform: translateY(-101%); visibility: hidden; }
-}
-@keyframes page-fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes page-fade-out { from { opacity: 1; } to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .flood, .btn, .follower { transition: none; }
-  .page-sheet { animation: page-fade-in 200ms ease-out both; }
-  .page-sheet[data-closing="true"] { animation: page-fade-out 200ms ease-in both; }
-  .page-sheet::before { display: none; }
+  .bubble, .typing span, .nudge { animation: none; }
+  .btn { transition: none; }
+  .page-sheet, .page-sheet[data-closing="true"] { animation-duration: 1ms; }
 }
 
 /* Başvuru alındı ekranı */

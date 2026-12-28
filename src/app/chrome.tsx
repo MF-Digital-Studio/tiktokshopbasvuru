@@ -5,22 +5,28 @@ import { CookieSettingsLink } from "./consent";
 
 export function Logo() {
   return (
-    <Link href="/" className="group font-display text-2xl leading-none uppercase" aria-label={`${brand}, ana sayfa`}>
-      <span lang="en" className="normal-case">TikTok Shop</span> <span className="inline-block bg-ink px-1.5 pt-1 text-paper transition-[rotate,background-color] group-hover:-rotate-3 group-hover:bg-pink">Başvuru</span>
+    <Link href="/" className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight" aria-label={`${brand}, ana sayfa`}>
+      {/* Konuşma balonu biçiminde işaret */}
+      <svg viewBox="0 0 36 36" className="size-9 transition-[rotate] group-hover:-rotate-12" aria-hidden="true">
+        <path d="M6 4h24a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H16l-9 6v-6H6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z" fill="var(--color-ink)" />
+        <circle cx="12" cy="16" r="4" fill="var(--color-pink)" />
+        <circle cx="24" cy="16" r="4" fill="var(--color-cyan)" />
+      </svg>
+      TikTok Shop Başvuru
     </Link>
   );
 }
 
 export function SiteHeader() {
   return (
-    <header className="border-b-2 border-ink">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3">
+    <header className="border-b border-line">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3">
         <Logo />
-        <nav className="flex flex-wrap items-center font-bold">
-          <Link href="/blog" className="px-2 py-2 underline-offset-8 decoration-4 hover:underline sm:px-3 decoration-pink">
+        <nav className="flex flex-wrap items-center text-sm font-bold">
+          <Link href="/blog" className="rounded-lg px-3 py-2 transition-colors hover:bg-soft">
             Blog
           </Link>
-          <Link href="/#sss" className="px-2 py-2 underline-offset-8 decoration-4 hover:underline sm:px-3 decoration-cyan">
+          <Link href="/#sss" className="rounded-lg px-3 py-2 transition-colors hover:bg-soft">
             Sık sorulanlar
           </Link>
         </nav>
@@ -31,17 +37,11 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-28 border-t-2 border-ink bg-pink">
-      <div className="mx-auto max-w-7xl px-5 pt-14">
-        <p className="font-display text-[clamp(3rem,10vw,9rem)] leading-[1.08] uppercase">
-          {footer.title.map((line) => (
-            <span key={line} className="block">
-              {line}
-            </span>
-          ))}
-        </p>
-        <div className="mt-8 flex flex-wrap gap-4">
-          <Link href="/#basvuru-brand" className="btn accent-pink !bg-paper !text-ink hover:!bg-ink hover:!text-paper">
+    <footer className="mt-24 border-t border-line bg-soft">
+      <div className="mx-auto max-w-6xl px-5 pt-12">
+        <p className="text-3xl leading-tight font-extrabold tracking-tight md:text-4xl">{footer.title.join(" ")}</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/#basvuru-brand" className="btn accent-pink">
             {footer.brandCta}
           </Link>
           <Link href="/#basvuru-creator" className="btn accent-cyan">
@@ -49,7 +49,7 @@ export function SiteFooter() {
           </Link>
         </div>
       </div>
-      <div className="mx-auto mt-14 flex max-w-7xl flex-col gap-10 border-t-2 border-ink px-5 py-10 font-semibold md:flex-row md:justify-between">
+      <div className="mx-auto mt-12 flex max-w-6xl flex-col gap-10 border-t border-line px-5 py-10 text-sm md:flex-row md:justify-between">
         <nav aria-label="Rehberler" className="text-sm">
           <p className="font-extrabold">Önce biraz oku</p>
           <ul className="mt-2">

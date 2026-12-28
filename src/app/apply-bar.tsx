@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-const half = `font-display uppercase flex min-h-14 flex-1 items-center justify-center text-base text-ink focus-visible:-outline-offset-8 focus-visible:outline-ink`;
+const half = `font-extrabold tracking-tight flex min-h-14 flex-1 items-center justify-center text-base text-ink focus-visible:-outline-offset-8 focus-visible:outline-ink`;
 
 // Yalnızca mobil: ilk ekran geçilince belirir, alt bilgideki düğmeler görününce çekilir.
 // Alt bilginin içinde durmalı; konumunu ondan okur.
@@ -32,7 +32,7 @@ export function ApplyBar() {
       ref={ref}
       aria-label="Hızlı başvuru"
       inert={!show}
-      className={`fixed inset-x-0 bottom-0 z-30 flex border-t-2 border-ink bg-paper pb-[env(safe-area-inset-bottom)] transition-transform duration-200 motion-reduce:transition-none md:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] transition-transform duration-200 motion-reduce:transition-none md:hidden ${
         show ? "translate-y-0" : "translate-y-full"
       }`}
     >

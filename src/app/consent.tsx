@@ -64,7 +64,7 @@ function reset() {
 }
 
 const btn =
-  "cursor-pointer border-2 border-ink px-4 py-2 text-xs font-bold transition-colors hover:bg-ink hover:text-paper";
+  "cursor-pointer rounded-lg border border-line px-4 py-2 text-xs font-bold transition-colors hover:bg-ink hover:text-paper";
 
 export function Consent() {
   const choice = useChoice();
@@ -87,7 +87,7 @@ export function Consent() {
         <div
           role="dialog"
           aria-label="Çerez tercihleri"
-          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl border-2 border-ink bg-paper p-5 text-xs leading-relaxed text-ink"
+          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-2xl border border-line shadow-xl bg-paper p-5 text-xs leading-relaxed text-ink"
         >
           <p>
             Siteyi geliştirmek için Google Analytics çerezleri kullanmak

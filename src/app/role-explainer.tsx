@@ -32,65 +32,66 @@ export function RoleExplainer({ roles }: { roles: RoleContent[] }) {
     <>
       {roles.map((r) => (
         <div key={r.key} className={`${visible[r.key]} ${accent[r.key]}`}>
-          {/* Taraf değiştirici */}
-          <div className="mb-12 flex gap-8 border-b-2 border-ink">
+          {/* Ürün sayfasındaki sekmeler gibi taraf değiştirici */}
+          <div className="mb-10 flex gap-6 border-b border-line">
             {tabs.map((t) => (
               <button
                 key={t.key}
                 type="button"
                 aria-pressed={t.key === r.key}
                 onClick={() => chooseRole(t.key)}
-                className={`-mb-0.5 min-h-12 cursor-pointer border-b-8 font-display text-2xl uppercase ${t.key === r.key ? "border-accent" : "border-transparent text-grey hover:border-ink hover:text-ink"}`}
+                className={`-mb-px min-h-12 cursor-pointer border-b-4 px-1 text-lg font-extrabold ${t.key === r.key ? "border-accent" : "border-transparent text-grey hover:text-ink"}`}
               >
                 {t.label}
               </button>
             ))}
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-            <h2 className="font-display text-[clamp(3rem,9vw,7.5rem)] leading-[1.08] uppercase">
-              <En>{r.title}</En>
-            </h2>
-            <div>
-              <p className="text-lg leading-relaxed">{r.text}</p>
-              <button type="button" onClick={() => openApplication(r.key)} className="btn mt-6">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
+            <div className="lg:sticky lg:top-8 lg:self-start">
+              <h2 className="text-3xl leading-tight font-extrabold tracking-tight md:text-5xl">
+                <En>{r.title}</En>
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-grey">{r.text}</p>
+              <button type="button" onClick={() => openApplication(r.key)} className="btn mt-7">
                 {r.cta} <span aria-hidden="true">→</span>
               </button>
             </div>
+
+            {/* Dört adım: sırayla gelen mesajlar */}
+            <div className="rounded-3xl bg-soft p-4 md:p-6">
+              <p className="pb-4 text-center text-xs font-bold text-grey">{r.phone.note}</p>
+              <ol aria-label={r.phone.label} className="grid gap-4">
+                {r.phone.steps.map((step, i) => (
+                  <li key={step.scene} className={`flex items-end gap-2 ${i % 2 ? "flex-row-reverse" : ""}`}>
+                    <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-accent text-sm font-extrabold">
+                      {i + 1}
+                    </span>
+                    <div className={`bubble transition-[translate] hover:-translate-y-1 ${i % 2 ? "bubble-me !ml-0" : ""}`}>
+                      <p className={`text-xs font-bold ${i % 2 ? "text-paper/70" : "text-grey"}`}>{step.captionLabel}</p>
+                      <h3 className="text-lg font-extrabold">{step.scene}</h3>
+                      <p className="mt-1 text-sm">{step.captionText}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
 
-          {/* Dört adımlık örnek: her adım bir satır. */}
-          <div className="mt-20">
-            <p className="pb-3 font-bold">{r.phone.note}</p>
-            <ol aria-label={r.phone.label} className="border-b-2 border-ink">
-              {r.phone.steps.map((step, i) => (
-                <li key={step.scene} className="group grid grid-cols-[3.5rem_1fr] items-center gap-x-5 border-t-2 border-ink py-6 transition-colors duration-300 hover:bg-ink hover:text-paper md:grid-cols-[8rem_1fr_1.2fr] md:px-4">
-                  <span aria-hidden="true" className="row-span-2 font-display text-5xl leading-none group-hover:text-accent md:row-span-1 md:text-8xl">
-                    {i + 1}
-                  </span>
-                  <h3 className="font-display text-3xl leading-[1.15] uppercase md:text-5xl">{step.scene}</h3>
-                  <p className="mt-2 md:mt-0">
-                    <strong className="block text-sm">{step.captionLabel}</strong>
-                    {step.captionText}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="mt-20 grid border-2 border-ink md:grid-cols-2">
-            {r.cards.map((c, i) => (
-              <div key={c.title} className={`p-7 md:p-12 ${i ? "border-t-2 border-ink md:border-t-0 md:border-l-2" : "bg-accent"}`}>
-                <h3 className="font-display text-3xl leading-[1.15] uppercase md:text-4xl">{c.title}</h3>
-                <p className="mt-4 text-lg leading-relaxed">{c.text}</p>
+          <div className="mt-16 grid gap-4 md:grid-cols-2">
+            {r.cards.map((c) => (
+              <div key={c.title} className="rounded-2xl border border-line p-6 transition-[translate,border-color] hover:-translate-y-1 hover:border-accent md:p-8">
+                <span aria-hidden="true" className="block h-1.5 w-10 rounded-full bg-accent" />
+                <h3 className="mt-4 text-2xl font-extrabold">{c.title}</h3>
+                <p className="mt-3 leading-relaxed text-grey">{c.text}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-20 grid gap-8 lg:grid-cols-[1fr_1.6fr]">
+          <div className="mt-16 grid items-center gap-8 lg:grid-cols-[1fr_1.5fr]">
             <div>
-              <h3 className="font-display text-3xl leading-[1.15] uppercase md:text-4xl">{r.video.heading}</h3>
-              <p className="mt-4 leading-relaxed">{r.video.text}</p>
+              <h3 className="text-2xl font-extrabold">{r.video.heading}</h3>
+              <p className="mt-3 leading-relaxed text-grey">{r.video.text}</p>
               {r.video.youtubeId && (
                 <a
                   href={`https://www.youtube.com/watch?v=${r.video.youtubeId}`}
@@ -104,10 +105,6 @@ export function RoleExplainer({ roles }: { roles: RoleContent[] }) {
             </div>
             <VideoEmbed title={r.video.title} channel={r.video.channel} youtubeId={r.video.youtubeId} />
           </div>
-
-          <button type="button" onClick={() => openApplication(r.key)} className="btn mt-14 w-full !py-5 font-display text-2xl font-normal uppercase md:text-4xl">
-            {r.cta} <span aria-hidden="true">→</span>
-          </button>
         </div>
       ))}
     </>

@@ -4,7 +4,6 @@ import { brand } from "@/content/site";
 import { GSC_CODE, SITE_URL } from "@/lib/analytics";
 import { Consent } from "./consent";
 import { fontVariables } from "./fonts";
-import { Fx } from "./fx";
 
 const title = "TikTok Shop Başvuru | Satıcı ve Creator Başvuru Formu";
 const description =
@@ -24,7 +23,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="tr" className={`${fontVariables} antialiased`} data-scroll-behavior="smooth">
       <body className="font-sans">
-        <Fx />
         {children}
         <Consent />
       </body>

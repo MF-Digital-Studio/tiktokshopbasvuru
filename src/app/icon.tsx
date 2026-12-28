@@ -6,9 +6,9 @@ export const contentType = "image/png";
 export default function Icon() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0c0c0d" }}>
-        <div style={{ height: 32, display: "flex", background: "#fe2c55" }} />
-        <div style={{ height: 32, display: "flex", background: "#25f4ee" }} />
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, background: "#161823", borderRadius: 16 }}>
+        <div style={{ width: 18, height: 18, borderRadius: 9, background: "#fe2c55" }} />
+        <div style={{ width: 18, height: 18, borderRadius: 9, background: "#25f4ee" }} />
       </div>
     ),
     size,

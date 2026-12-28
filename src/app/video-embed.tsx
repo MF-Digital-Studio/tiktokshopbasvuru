@@ -15,7 +15,7 @@ export function VideoEmbed({ title, channel, youtubeId }: Props) {
 
   if (youtubeId && playing) {
     return (
-      <div className="mt-4 aspect-video overflow-hidden bg-paper">
+      <div className="mt-4 aspect-video overflow-hidden rounded-2xl bg-paper">
         <iframe
           className="size-full"
           src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
@@ -39,7 +39,7 @@ export function VideoEmbed({ title, channel, youtubeId }: Props) {
       </span>
       {!youtubeId && (
         <span
-          className={`font-display uppercase max-w-md text-center text-2xl leading-tight md:text-3xl`}
+          className={`font-extrabold tracking-tight max-w-md text-center text-2xl leading-tight md:text-3xl`}
         >
           {title}
         </span>
@@ -54,7 +54,7 @@ export function VideoEmbed({ title, channel, youtubeId }: Props) {
   );
 
   const box =
-    "group/video relative mt-4 grid aspect-video w-full place-items-center overflow-hidden border-2 border-ink bg-paper bg-cover bg-center p-5 text-ink";
+    "group/video relative mt-4 grid aspect-video w-full place-items-center overflow-hidden rounded-2xl border border-line bg-paper bg-cover bg-center p-5 text-ink";
 
   if (!youtubeId) return <div className={box}>{face}</div>;
 

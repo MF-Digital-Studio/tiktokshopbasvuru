@@ -3,7 +3,7 @@ import { CategoryField } from "./category-field";
 import { En } from "./en";
 
 const line =
-  "mt-1.5 block w-full min-w-0 scroll-mt-28 scroll-mb-10 rounded-none border-2 border-ink bg-paper px-3.5 text-base transition-colors placeholder:text-grey hover:bg-cyan/10 focus:bg-cyan/20 focus:shadow-[inset_0_-5px_0_var(--accent)] focus:outline-none";
+  "mt-1.5 block w-full min-w-0 scroll-mt-28 scroll-mb-10 rounded-xl border border-line bg-soft px-3.5 text-base transition-[border-color,background-color,box-shadow] placeholder:text-grey hover:border-grey/50 focus:border-ink focus:bg-paper focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--accent)_35%,transparent)] focus:outline-none";
 
 export function FormField({ field, value }: { field: FieldDef; value?: string }) {
   if (field.type === "multi") {

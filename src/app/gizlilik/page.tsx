@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <>
       <SiteHeader />
       <main className="mx-auto max-w-2xl px-5 pt-12 text-sm leading-relaxed text-grey">
-        <h1 className="font-display text-2xl uppercase text-ink">{notice.title}</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight text-ink">{notice.title}</h1>
         <p className="mt-4 mb-8">{notice.intro}</p>
         {notice.sections.map((s) => (
           <section key={s.heading} className="mb-6">

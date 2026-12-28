@@ -31,7 +31,7 @@ export function CategoryField({ field, value }: { field: FieldDef; value?: strin
               required={i === 0 && count === 0 && !field.optional}
               className="peer absolute inset-0 size-full cursor-pointer appearance-none scroll-mt-28 outline-none"
             />
-            <span className="pointer-events-none relative flex min-h-10 items-center border-2 border-ink bg-paper px-4 text-sm font-semibold transition-[translate,border-color,background-color] peer-checked:bg-accent peer-hover:bg-ink peer-hover:text-paper peer-focus-visible:outline-4 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-pink">
+            <span className="pointer-events-none relative flex min-h-10 items-center rounded-full border border-line bg-paper px-4 text-sm font-semibold transition-[translate,border-color,background-color] peer-checked:bg-accent peer-hover:bg-ink peer-hover:text-paper peer-focus-visible:outline-4 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-pink">
               {o}
             </span>
           </label>
