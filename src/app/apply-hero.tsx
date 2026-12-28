@@ -2,9 +2,9 @@
 
 import { Fragment, useEffect, useRef, useState, type MouseEventHandler } from "react";
 import type { FormType } from "@/content/forms";
-import { roles } from "@/content/site";
 import { En } from "./en";
 import { chooseRole, isHomeReload } from "./home-content";
+import { Scene3D } from "./scene3d";
 import { SlipForm } from "./slip-form";
 
 type Props = {
@@ -27,8 +27,8 @@ const variants: { key: FormType; label: string; note: string }[] = [
 
 const flow = ["Başvurunu inceliyoruz", "Sana e-postayla dönüyoruz", "İlk adımı birlikte planlıyoruz"];
 
-/** "Ürün görseli"nin yerinde duran sohbet: cevap seçmek, sağdaki seçimi de değiştirir. */
-function Chat({
+/** "Ürün görseli": 3D sahne ve üstünde sohbet. Cevap seçmek sahneyi ve sağdaki seçimi değiştirir. */
+function Stage({
   choice,
   replies,
   onPick,
@@ -39,30 +39,18 @@ function Chat({
   onPick: (type: FormType) => void;
   onApply: MouseEventHandler<HTMLButtonElement>;
 }) {
-  const role = choice ? roles.find((r) => r.key === choice)! : null;
   return (
-    <div className={`flex min-h-[26rem] flex-col rounded-3xl bg-soft p-4 md:p-6 ${choice ? accent[choice] : ""}`}>
-      <p className="flex items-center gap-2 border-b border-line pb-3 text-sm font-bold">
-        <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-ink text-xs text-paper">B</span>
-        Başvuru asistanı <span className="font-medium text-grey">· otomatik sorular</span>
-      </p>
-      <div aria-live="polite" className="flex flex-1 flex-col justify-end gap-2.5 pt-4 text-[0.95rem]">
+    <div className={`flex h-full flex-col ${choice ? accent[choice] : ""}`}>
+      <div className="relative min-h-[21rem] flex-1 md:min-h-[30rem]">
+        <Scene3D focus={choice} />
+      </div>
+      <div aria-live="polite" className="relative mx-auto flex w-full max-w-lg flex-col gap-2.5 rounded-3xl bg-soft p-4 text-[0.95rem]">
         <p className="bubble">Selam, TikTok Shop’ta ne yapmak istiyorsun?</p>
-        {choice && role ? (
+        {choice ? (
           <Fragment key={choice}>
             <p className="bubble bubble-me">{replies[choice]}</p>
-            <div className="bubble" style={{ animationDelay: "0.35s" }}>
-              <p>Süper. İşleyiş kabaca dört adım:</p>
-              <ol className="mt-2 flex flex-wrap gap-1.5">
-                {role.phone.steps.map((s, i) => (
-                  <li key={s.scene} className="rounded-full bg-soft px-2.5 py-1 text-xs font-bold">
-                    {i + 1}. {s.scene}
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <p className="bubble" style={{ animationDelay: "0.8s" }}>
-              Formu şimdi açabilirim, istersen önce detaylara bak.
+            <p className="bubble" style={{ animationDelay: "0.3s" }}>
+              Süper. Formu şimdi açabilirim, istersen önce detaylara bak.
             </p>
             <div className="mt-1 flex flex-wrap justify-end gap-2">
               <button type="button" onClick={onApply} className="btn !min-h-11 text-sm">
@@ -74,25 +62,18 @@ function Chat({
             </div>
           </Fragment>
         ) : (
-          <>
-            <p className="typing bubble" aria-hidden="true" style={{ animationDelay: "0.6s" }}>
-              <span />
-              <span />
-              <span />
-            </p>
-            <div className="mt-2 flex flex-wrap justify-end gap-2">
-              {variants.map((v) => (
-                <button
-                  key={v.key}
-                  type="button"
-                  onClick={() => onPick(v.key)}
-                  className={`${accent[v.key]} min-h-11 cursor-pointer rounded-full border-2 border-accent bg-paper px-5 text-sm font-bold transition-[translate,background-color] hover:-translate-y-0.5 hover:bg-accent`}
-                >
-                  {replies[v.key]}
-                </button>
-              ))}
-            </div>
-          </>
+          <div className="flex flex-wrap justify-end gap-2">
+            {variants.map((v) => (
+              <button
+                key={v.key}
+                type="button"
+                onClick={() => onPick(v.key)}
+                className={`${accent[v.key]} min-h-11 cursor-pointer rounded-full border-2 border-accent bg-paper px-5 text-sm font-bold transition-[translate,background-color] hover:-translate-y-0.5 hover:bg-accent`}
+              >
+                {replies[v.key]}
+              </button>
+            ))}
+          </div>
         )}
       </div>
     </div>
@@ -221,12 +202,12 @@ export function ApplyHero({
 
   return (
     <div className="relative flex flex-1 flex-col ">
-      <div inert={locked} className="mx-auto grid w-full max-w-6xl gap-8 px-5 pt-6 pb-12 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:pt-10">
-        {/* Ürün bilgisi: mobilde önce gelir */}
+      <div inert={locked} className="mx-auto grid w-full max-w-7xl gap-8 px-5 pt-6 pb-12 lg:grid-cols-[1.25fr_1fr] lg:gap-10 lg:pt-8">
+        {/* Ürün bilgisi */}
         <div className={`lg:order-2 ${picked ? accent[picked] : ""}`}>
           <p className="text-sm font-semibold text-grey">Başvuru · TikTok Shop</p>
-          <h1 className="mt-2 text-4xl leading-tight font-extrabold tracking-tight md:text-5xl">
-            <En>{titleStart}</En> {titleEnd}
+          <h1 className="mt-2 text-5xl leading-[1.02] font-extrabold tracking-[-0.035em] md:text-7xl">
+            <En>{titleStart}</En> <span className="block">{titleEnd}</span>
           </h1>
           <p className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
             {["Ücretsiz", "Sözleşme yok", "Bağımsız ajans sitesi"].map((t) => (
@@ -284,7 +265,7 @@ export function ApplyHero({
         </div>
 
         <div className="lg:order-1">
-          <Chat
+          <Stage
             choice={picked}
             replies={{ brand: brandCta, creator: creatorCta }}
             onPick={setPicked}
