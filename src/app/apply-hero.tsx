@@ -126,17 +126,17 @@ export function ApplyHero({
 
   return (
     <div className="relative flex flex-1 flex-col ">
-      <div inert={locked} className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-5 pt-8 pb-6 text-center">
-        <h1 className="text-[clamp(2.4rem,6.5vw,5rem)] leading-none font-extrabold tracking-[-0.04em]">
+      <div inert={locked} className="flex w-full flex-1 flex-col pt-8 pb-6 text-center">
+        <h1 className="text-[clamp(2.4rem,6.5vw,5rem)] px-5 leading-none font-extrabold tracking-[-0.04em]">
           <En>{titleStart}</En> {titleEnd}
         </h1>
-        <p className="mx-auto mt-3 max-w-xl text-lg text-grey">{text}</p>
+        <p className="mx-auto mt-3 max-w-xl px-5 text-lg text-grey">{text}</p>
 
-        <div className="relative min-h-[13rem] flex-1 sm:min-h-[18rem]">
+        <div className="relative min-h-[17rem] flex-1 sm:min-h-[22rem]">
           <Particles focus={hover} />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="mx-auto grid w-full max-w-5xl grid-cols-2 gap-3 px-5">
           {(
             [
               { type: "brand", name: "Markayım", sub: brandCta },
