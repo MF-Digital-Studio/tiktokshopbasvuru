@@ -4,6 +4,7 @@ import { brand, faq, hero, posts, roles, type RoleKey } from "@/content/site";
 import { SITE_URL } from "@/lib/analytics";
 import { JsonLd } from "@/lib/json-ld";
 import { ApplyHero } from "./apply-hero";
+import { Art, FaqIcon } from "./art";
 import { SiteFooter, SiteHeader } from "./chrome";
 import { HomeContent } from "./home-content";
 import { PostList } from "./post-list";
@@ -57,17 +58,26 @@ export default function Home() {
           </div>
 
         <section id="sss" tabIndex={-1} className={`${section} outline-none`}>
-          <h2 className={`${h2} mb-10`}>Soru &amp; cevap</h2>
-          <div className="mx-auto max-w-3xl rounded-3xl bg-soft p-3 md:p-6">
-            {faq.map(({ q, a }) => (
-              <details key={q} className="group py-1.5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 ml-auto w-fit max-w-[92%] rounded-[1.25rem_1.25rem_0.35rem_1.25rem] bg-ink px-4 py-3 font-bold text-paper transition-[translate] hover:-translate-y-0.5">
-                  {q}
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-paper text-lg leading-none text-ink transition-[rotate,background-color] duration-300 group-open:rotate-45 group-open:bg-pink group-hover:bg-cyan">+</span>
-                </summary>
-                <p className="mt-2 w-fit max-w-[85%] rounded-[1.25rem_1.25rem_1.25rem_0.35rem] bg-paper px-4 py-3 leading-relaxed shadow-sm">{a}</p>
-              </details>
-            ))}
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-12">
+            <div className="lg:sticky lg:top-8 lg:self-start">
+              <h2 className={h2}>Soru &amp; cevap</h2>
+              <p className="mt-4 text-lg text-grey">Aklına takılanı seç, cevabı altında açılsın.</p>
+              <Art name="faq" className="group mt-7 aspect-[25/14] rounded-3xl" />
+            </div>
+            <div className="grid content-start gap-3">
+              {faq.map(({ q, a }, i) => (
+                <details key={q} name="sss" open={i === 0} className="group rounded-3xl border border-line bg-paper transition-[background-color,box-shadow] open:bg-soft hover:shadow-[0_14px_30px_-20px_rgb(22_24_35/0.4)]">
+                  <summary className="flex cursor-pointer list-none items-center gap-4 p-3 font-bold md:p-4">
+                    <FaqIcon index={i} />
+                    <span className="flex-1">{q}</span>
+                    <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-xl leading-none text-paper transition-[rotate] duration-300 group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="px-3 pb-4 leading-relaxed text-grey md:pr-6 md:pl-19">{a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
         </main>

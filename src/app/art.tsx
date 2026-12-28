@@ -8,7 +8,7 @@ const PAPER = "#fff";
 const SAND = "#f1c99b";
 const SAND_DARK = "#d9a873";
 
-export type ArtName = "brand" | "creator" | "satici-basvurusu-oncesi-hazirlik" | "ilk-urun-videosu-nasil-cekilir" | "canli-satis-yayini-kontrol-listesi";
+export type ArtName = "faq" | "brand" | "creator" | "satici-basvurusu-oncesi-hazirlik" | "ilk-urun-videosu-nasil-cekilir" | "canli-satis-yayini-kontrol-listesi";
 
 /** Üzerine gelince (kart `group` ise) hafifçe yerinden oynayan parça. */
 const float = "transition-transform duration-500 ease-out group-hover:-translate-y-2";
@@ -31,6 +31,28 @@ const Parcel = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
 );
 
 const scenes: Record<ArtName, { bg: string; body: ReactNode }> = {
+  // Soru ve cevap balonları.
+  faq: {
+    bg: "#eeeefc",
+    body: (
+      <>
+        <Shadow x={200} w={130} />
+        <g className={float}>
+          <path d="M58 34h170a22 22 0 0 1 22 22v62a22 22 0 0 1-22 22h-112l-42 34 8-34H58a22 22 0 0 1-22-22V56a22 22 0 0 1 22-22Z" fill={INK} />
+          <path d="M122 70c0-28 44-28 44-2 0 18-22 17-22 35" fill="none" stroke={PAPER} strokeWidth="11" strokeLinecap="round" />
+          <circle cx="144" cy="122" r="7" fill={CYAN} />
+        </g>
+        <path d="M230 96h112a20 20 0 0 1 20 20v46a20 20 0 0 1-20 20h-10l8 26-36-26h-74a20 20 0 0 1-20-20v-46a20 20 0 0 1 20-20Z" fill={PINK} />
+        {[252, 286, 320].map((x, i) => (
+          <circle key={x} cx={x} cy={139} r="10" fill={PAPER} opacity={[1, 0.75, 0.5][i]} />
+        ))}
+        <Heart x={318} y={48} s={1.8} />
+        <Heart x={352} y={74} s={1} color={INK} />
+        <circle cx="52" cy="184" r="10" fill={CYAN} />
+        <circle cx="284" cy="38" r="7" fill={CYAN} />
+      </>
+    ),
+  },
   // Hazırlık listesi, koli ve ürün.
   "satici-basvurusu-oncesi-hazirlik": {
     bg: "#ffe9ee",
@@ -178,5 +200,25 @@ export function Art({ name, className = "" }: { name: string; className?: string
     <svg viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={`block w-full ${className}`} style={{ background: scene.bg }}>
       {scene.body}
     </svg>
+  );
+}
+
+// Soruların yanındaki küçük simgeler, `faq` listesiyle aynı sırada.
+const faqIcons = [
+  "M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6ZM9 12l2 2 4-4", // kime ait: kalkan
+  "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18Z", // Türkiye'den: dünya
+  "M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7ZM3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M17 14c2.500.500 4 2.500 4 6", // takipçi: kişiler
+  "M12 21v-8M12 13C12 8 8 6 4 6c0 5 3 7 8 7ZM12 11c0-5 3.500-7 8-7 0 5-3 7-8 7Z", // yeni marka: filiz
+  "M3 12V4h8l10 10-8 8ZM7.500 8.500h.01", // ücret: etiket
+  "M5 19 19 5M7.500 10a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5ZM16.500 19a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z", // komisyon: yüzde
+];
+
+export function FaqIcon({ index }: { index: number }) {
+  return (
+    <span aria-hidden="true" className={`grid size-11 shrink-0 place-items-center rounded-2xl text-ink transition-[rotate,scale] duration-300 group-hover:-rotate-8 group-hover:scale-110 ${index % 2 ? "bg-cyan" : "bg-pink"}`}>
+      <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d={faqIcons[index % faqIcons.length]} />
+      </svg>
+    </span>
   );
 }
