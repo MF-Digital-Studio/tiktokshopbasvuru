@@ -4,6 +4,7 @@ import { brand, posts } from "@/content/site";
 import { SITE_URL } from "@/lib/analytics";
 import { JsonLd } from "@/lib/json-ld";
 import { openGraph } from "@/lib/seo";
+import { Art } from "../../art";
 import { SiteFooter, SiteHeader } from "../../chrome";
 import { PostList } from "../../post-list";
 
@@ -72,8 +73,9 @@ export default async function BlogPost({ params }: Props) {
             ← Tüm yazılar
           </Link>
           <p className="mt-8 text-xs font-extrabold tracking-[0.2em] uppercase">{post.tag}</p>
-          <h1 className="mt-3 text-[clamp(1.8rem,4.5vw,3rem)] leading-[1.15] font-extrabold tracking-tight tracking-tight">{post.title}</h1>
+          <h1 className="mt-3 text-[clamp(1.8rem,4.5vw,3rem)] leading-[1.15] font-extrabold tracking-tight">{post.title}</h1>
           <p className="mt-5 text-lg text-grey">{post.text}</p>
+          <Art name={post.slug} className="group mt-8 aspect-[25/14] rounded-3xl" />
           <div className="mt-10 rounded-3xl border border-line bg-paper p-6 md:p-10">
             {post.sections.map((s) => (
               <section key={s.heading} className="mb-8 last:mb-0">

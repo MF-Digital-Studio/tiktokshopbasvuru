@@ -1,6 +1,7 @@
 "use client";
 
 import type { RoleContent, RoleKey } from "@/content/site";
+import { Art } from "./art";
 import { En } from "./en";
 import { chooseRole } from "./home-content";
 import { VideoEmbed } from "./video-embed";
@@ -53,6 +54,7 @@ export function RoleExplainer({ roles }: { roles: RoleContent[] }) {
                 <En>{r.title}</En>
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-grey">{r.text}</p>
+              <Art name={r.key} className="group mt-7 aspect-[25/14] rounded-3xl" />
               <button type="button" onClick={() => openApplication(r.key)} className="btn mt-7">
                 {r.cta} <span aria-hidden="true">→</span>
               </button>
