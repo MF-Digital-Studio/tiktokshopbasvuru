@@ -3,7 +3,7 @@ import { CategoryField } from "./category-field";
 import { En } from "./en";
 
 const line =
-  "mt-1 block w-full min-w-0 scroll-mt-28 scroll-mb-10 rounded-none border-0 border-b-2 border-ink/70 bg-transparent px-1 text-base placeholder:text-ink/45 focus:border-post focus:bg-kraft-light focus:outline-none";
+  "mt-1.5 block w-full min-w-0 scroll-mt-28 scroll-mb-10 rounded-xl border border-line bg-raised px-3.5 text-base transition-[border-color,box-shadow] placeholder:text-muted/70 hover:border-snow/35 focus:border-accent focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_30%,transparent)] focus:outline-none";
 
 export function FormField({ field, value }: { field: FieldDef; value?: string }) {
   if (field.type === "multi") {
@@ -28,7 +28,7 @@ export function FormField({ field, value }: { field: FieldDef; value?: string })
   return (
     // Etiket iki satıra düşse de yan yana duran alanların çizgisi aynı hizada kalır.
     <label className={`flex min-w-0 flex-col justify-end ${field.half ? "" : "col-span-full"}`}>
-      <span className="text-xs font-bold tracking-wider uppercase">
+      <span className="text-xs font-bold text-muted">
         <En>{field.label}</En>
         {!field.optional && <span aria-hidden="true"> *</span>}
       </span>

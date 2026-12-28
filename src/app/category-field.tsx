@@ -12,11 +12,11 @@ export function CategoryField({ field, value }: { field: FieldDef; value?: strin
     <fieldset
       onChange={(e) => setCount(e.currentTarget.querySelectorAll("input:checked").length)}
     >
-      <legend className="text-xs font-bold tracking-wider uppercase">
+      <legend className="text-xs font-bold text-muted">
         {field.label}
         {!field.optional && <span aria-hidden="true"> *</span>}
       </legend>
-      <p className="mt-1 text-xs text-ink/70" aria-live="polite">
+      <p className="mt-1 text-xs text-muted" aria-live="polite">
         {count ? `${count} kategori seçtin.` : "Birden fazla seçebilirsin."}
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -31,7 +31,7 @@ export function CategoryField({ field, value }: { field: FieldDef; value?: strin
               required={i === 0 && count === 0 && !field.optional}
               className="peer absolute inset-0 size-full cursor-pointer appearance-none scroll-mt-28 outline-none"
             />
-            <span className="pointer-events-none relative flex min-h-10 items-center rounded-sm border-2 border-ink bg-paper px-3.5 text-sm font-medium peer-checked:bg-ink peer-checked:text-paper peer-hover:shadow-[3px_3px_0_var(--color-kraft)] peer-focus-visible:outline-4 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-post">
+            <span className="pointer-events-none relative flex min-h-10 items-center rounded-full border border-line bg-raised px-4 text-sm font-semibold transition-[translate,border-color,background-color] peer-checked:border-accent peer-checked:bg-accent peer-checked:text-night peer-hover:-translate-y-0.5 peer-hover:border-accent peer-focus-visible:outline-4 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan">
               {o}
             </span>
           </label>

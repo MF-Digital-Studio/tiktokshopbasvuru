@@ -6,8 +6,8 @@ export type RoleKey = "brand" | "creator";
 
 export const hero = {
   titleStart: "TikTok Shop’ta",
-  titleEnd: "hangi koli senin?",
-  text: "Ürün satmak ya da içeriklerinden komisyon kazanmak: sana uyan koliyi seç.",
+  titleEnd: "sahne senin.",
+  text: "Ürün satmak ya da içeriklerinden komisyon kazanmak: tarafını seç, sahne açılsın.",
   brandCta: "Markayım",
   creatorCta: "Creator’ım",
 };

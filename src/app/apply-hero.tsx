@@ -17,31 +17,59 @@ type Props = {
 // Kapatma animasyonunun süresiyle (globals.css, .page-sheet) uyumlu olmalı.
 const CLOSE_MS = 450;
 
-/** Kolinin içinden çıkanlar: marka için ürünler, creator için telefon. */
-function DoorArt({ brand }: { brand: boolean }) {
+/** Marka sahnesi: süzülen ürün kartları ve beliren sipariş bildirimi (temsili). */
+function BrandArt() {
+  const tiles = [
+    { cls: "-rotate-12 translate-y-3", delay: "0s", path: "M18 22h28l-3 30H21ZM24 22v-6a8 8 0 0 1 16 0v6" },
+    { cls: "z-[1] scale-125", delay: "-1.6s", path: "M16 24h32v26a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4ZM13 16h38v8H13Z" },
+    { cls: "rotate-12 translate-y-5", delay: "-3.2s", path: "M26 14h12v8l5 8v22a3 3 0 0 1-3 3H24a3 3 0 0 1-3-3V30l5-8ZM21 36h22" },
+  ];
   return (
-    <svg viewBox="0 0 200 120" aria-hidden="true" className="mx-auto w-full max-w-64" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
-      {brand ? (
-        <>
-          <path d="M30 62h140v46H30z" fill="var(--color-paper)" />
-          <path d="M30 62 14 44h56l16 18M170 62l16-18h-56l-16 18" />
-          <path d="M62 62V34h24v28M70 34v-9h8v9" />
-          <path d="M104 62V44c0-6 24-6 24 0v18" fill="var(--color-post)" />
-          <path d="M86 85h28" />
-        </>
-      ) : (
-        <>
-          <rect x="72" y="6" width="56" height="108" rx="10" />
-          <path d="M92 16h16" />
-          <path d="m90 44 26 16-26 16z" fill="var(--color-post)" />
-          <path d="M40 40 26 32M38 62H20M40 84l-14 8M160 40l14-8M162 62h18M160 84l14 8" />
-        </>
-      )}
-    </svg>
+    <div aria-hidden="true" className="relative flex h-full items-center justify-center gap-3">
+      {tiles.map((t) => (
+        <div key={t.path} className={t.cls}>
+          <div className="float grid size-20 place-items-center rounded-2xl border border-line bg-raised shadow-2xl md:size-24" style={{ animationDelay: t.delay }}>
+            <svg viewBox="0 0 64 64" className="size-12 md:size-14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round">
+              <path d={t.path} />
+            </svg>
+          </div>
+        </div>
+      ))}
+      <span className="pop absolute top-1 right-2 z-[2] flex items-center gap-2 rounded-full bg-snow px-3 py-1.5 text-xs font-extrabold text-night shadow-xl">
+        <span className="size-2 rounded-full bg-pink" /> Yeni sipariş
+      </span>
+    </div>
   );
 }
 
-/** Bir taraf = bir koli. "Başvur" etiketi formu, kolinin geri kalanı o tarafın içeriğini açar. */
+/** Creator sahnesi: canlı yayın ekranı; yorumlar akar, kalpler yükselir (temsili). */
+function CreatorArt() {
+  return (
+    <div aria-hidden="true" className="relative mx-auto h-full w-36 md:w-44">
+      <div className="absolute inset-0 overflow-hidden rounded-[1.75rem] border border-line bg-gradient-to-b from-raised to-night shadow-2xl">
+        <span className="absolute top-3 left-3 rounded-md bg-pink px-1.5 py-0.5 text-[0.6rem] font-extrabold text-night">CANLI</span>
+        <span className="absolute top-3 right-3 text-[0.6rem] font-bold text-muted">örnek</span>
+        <span className="absolute top-[34%] left-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-snow/10 pl-1 text-lg transition-transform duration-300 group-hover:scale-125">▶</span>
+        {["Fiyatı ne?", "Sızdırıyor mu?", "Linki attın mı?"].map((c, i) => (
+          <span key={c} className="comment absolute bottom-3 left-3 rounded-full bg-snow/15 px-2.5 py-1 text-[0.65rem] font-semibold" style={{ animationDelay: `${i * 3}s` }}>
+            {c}
+          </span>
+        ))}
+      </div>
+      {[0, 1, 2, 3].map((i) => (
+        <span
+          key={i}
+          className={`heart absolute right-2 bottom-6 text-xl ${i % 2 ? "text-cyan" : "text-pink"}`}
+          style={{ animationDelay: `${i * 0.75}s`, "--hx": `${i % 2 ? 14 : -18}px` } as React.CSSProperties}
+        >
+          ♥
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Düetin bir yarısı. "Başvur" formu, panelin geri kalanı o tarafın içeriğini açar. */
 function Door({
   role,
   cta,
@@ -61,32 +89,29 @@ function Door({
   return (
     <div
       inert={inert}
-      className={`group relative flex flex-1 flex-col justify-between gap-6 border-2 border-ink p-6 pt-12 transition-transform hover:-translate-y-1.5 motion-reduce:transition-none md:p-9 md:pt-14 ${
-        brand ? "bg-kraft shadow-[8px_8px_0_var(--color-ink)]" : "bg-ink text-paper shadow-[8px_8px_0_var(--color-post)]"
-      }`}
+      data-fx
+      className={`card group flex min-w-0 flex-col gap-4 overflow-hidden p-5 transition-[flex-grow,border-color] duration-500 md:flex-1 md:p-8 md:hover:flex-[1.5] motion-reduce:transition-none ${brand ? "accent-pink" : "accent-cyan"}`}
     >
-      {/* Koli bandı */}
-      <span aria-hidden="true" className="tape top-0 left-1/2 !h-8 !w-24 -translate-x-1/2" />
-      <div className="flex items-start justify-between gap-3">
-        <p className="stamp -rotate-3 px-2 py-1 text-[0.65rem]">{hint}</p>
+      <span aria-hidden="true" className="absolute -bottom-24 left-1/2 -z-10 size-72 -translate-x-1/2 rounded-full bg-accent opacity-25 blur-[90px] transition-opacity duration-500 group-hover:opacity-50" />
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[0.7rem] font-extrabold tracking-[0.2em] text-accent uppercase">{hint}</p>
         <button
           type="button"
           aria-label={brand ? "Marka başvuru formunu aç" : "Creator başvuru formunu aç"}
           onClick={onApply}
-          className="relative z-[1] flex cursor-pointer flex-col items-start border-2 border-ink bg-paper px-4 py-2 text-left font-mono text-ink shadow-[4px_4px_0_var(--color-post)] hover:bg-post hover:text-paper"
+          className="btn relative z-[2] shrink-0 !px-5 text-sm"
         >
-          <span className="text-sm font-bold uppercase">Başvur →</span>
-          <span aria-hidden="true" className="mt-1 h-3 w-20 bg-[repeating-linear-gradient(90deg,currentColor_0_2px,transparent_2px_4px,currentColor_4px_7px,transparent_7px_9px)]" />
+          Başvur <span aria-hidden="true">↗</span>
         </button>
       </div>
-      <DoorArt brand={brand} />
+      <div className="h-44 shrink-0 md:h-auto md:min-h-44 md:flex-1">{brand ? <BrandArt /> : <CreatorArt />}</div>
       <button
         type="button"
         onClick={() => chooseRole(role)}
-        className="flex cursor-pointer flex-col items-start text-left after:absolute after:inset-0"
+        className="flex cursor-pointer flex-col items-start text-left after:absolute after:inset-0 after:z-[1]"
       >
-        <span className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-none font-extrabold tracking-tight">{cta}</span>
-        <span className="mt-3 border-b-4 border-post pb-0.5 text-sm font-bold">{more}</span>
+        <span className="font-display text-[clamp(1.9rem,4.2vw,3.5rem)] leading-none font-extrabold tracking-tight transition-[text-shadow] group-hover:[text-shadow:-4px_0_var(--color-cyan),4px_0_var(--color-pink)]">{cta}</span>
+        <span className="mt-3 text-sm font-bold text-muted transition-colors group-hover:text-accent">{more}</span>
       </button>
     </div>
   );
@@ -195,31 +220,50 @@ export function ApplyHero({
   const locked = choice !== null;
 
   return (
-    <div className="relative flex flex-1 flex-col md:[perspective:1800px]">
-      <div aria-hidden={locked} className="mx-auto max-w-4xl px-5 pt-10 text-center md:pt-12">
-        <h1 className="font-display text-[clamp(2.4rem,6vw,4.5rem)] leading-[1.02] font-extrabold tracking-tight">
-          <En>{titleStart}</En> <span className="text-post">{titleEnd}</span>
+    <div className="relative flex flex-1 flex-col ">
+      <div aria-hidden={locked} className="mx-auto max-w-5xl px-5 pt-8 text-center md:pt-10">
+        <h1 className="font-display text-[clamp(2rem,5.2vw,4.25rem)] leading-[1.08] font-extrabold tracking-tight">
+          <En>{titleStart}</En> <span className="glitch">{titleEnd}</span>
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-lg">{text}</p>
+        <p className="mx-auto mt-4 max-w-xl text-base text-muted md:text-lg">{text}</p>
       </div>
 
-      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-5 py-10 md:min-h-[22rem] md:flex-row">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-3 px-5 py-8 md:min-h-[26rem] md:flex-row">
         <Door
           role="brand"
           cta={brandCta}
-          hint="satış yapmak istiyorum"
+          hint="Ürün satacağım"
           more="Markalar için neler var? ↓"
           inert={locked}
           onApply={(e) => openFromDoor("brand", e.currentTarget)}
         />
+        {/* İki yarıyı birleştiren dikiş */}
+        <span aria-hidden="true" className="pointer-events-none relative z-[3] -my-6 grid size-12 shrink-0 place-items-center self-center rounded-full border border-line bg-night font-display text-xl shadow-[-3px_0_0_var(--color-cyan),3px_0_0_var(--color-pink)] md:-mx-7 md:my-0">
+          ×
+        </span>
         <Door
           role="creator"
           cta={creatorCta}
-          hint="komisyon kazanmak istiyorum"
+          hint="Video çekeceğim"
           more="Creator’lar için neler var? ↓"
           inert={locked}
           onApply={(e) => openFromDoor("creator", e.currentTarget)}
         />
+      </div>
+
+      <div aria-hidden="true" className="marquee overflow-hidden border-y border-line bg-surface py-3">
+        <div>
+          {[0, 1].map((copy) => (
+            <span key={copy} className="flex shrink-0 items-center text-xs font-extrabold tracking-[0.2em] uppercase">
+              {["Ürünü göster", "Canlı yayına çık", "Bağlantıyı ekle", "Numune gönder", "Komisyonu belirle", "Siparişi paketle"].map((t, i) => (
+                <span key={t} className="flex items-center">
+                  <span className="px-6">{t}</span>
+                  <span className={i % 2 ? "text-cyan" : "text-pink"}>✦</span>
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
       </div>
 
       {choice && (
@@ -228,15 +272,13 @@ export function ApplyHero({
           aria-modal="true"
           aria-label={choice === "brand" ? "Marka başvurusu" : "Creator başvurusu"}
           data-closing={closing}
-          className="page-sheet fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-paper text-ink md:absolute md:z-20 md:overscroll-auto"
+          data-type={choice}
+          className={`page-sheet stage fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-night md:absolute md:z-20 md:overscroll-auto ${choice === "brand" ? "accent-pink" : "accent-cyan"}`}
           onKeyDown={(e) => {
             if (e.key === "Escape") close();
           }}
         >
-          <div className="relative min-h-full">
-            <span aria-hidden="true" className="slip-rules absolute inset-0" />
-            <SlipForm type={choice} onClose={close} />
-          </div>
+          <SlipForm type={choice} onClose={close} />
         </div>
       )}
     </div>

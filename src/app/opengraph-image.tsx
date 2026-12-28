@@ -7,12 +7,10 @@ export const alt = "TikTok Shop Başvuru";
 export default function OpengraphImage() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#d9b98c" }}>
-        <div style={{ display: "flex", flexDirection: "column", width: 960, padding: 64, background: "#fffaf0", border: "6px solid #14372c", color: "#14372c" }}>
-          <div style={{ display: "flex", fontSize: 88, fontWeight: 700 }}>TikTok Shop Başvuru</div>
-          <div style={{ display: "flex", fontSize: 40, marginTop: 24, color: "#e8542a" }}>Başvurunu paketle, yola çıkaralım.</div>
-          <div style={{ display: "flex", fontSize: 26, marginTop: 40 }}>Bağımsız başvuru sitesi · tiktokshopbasvuru.com</div>
-        </div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 90, background: "#07070c", color: "#f6f6f9", borderLeft: "24px solid #25f4ee", borderRight: "24px solid #fe2c55" }}>
+        <div style={{ display: "flex", fontSize: 84, fontWeight: 700, textShadow: "-6px 0 #25f4ee, 6px 0 #fe2c55" }}>TikTok Shop Başvuru</div>
+        <div style={{ display: "flex", fontSize: 44, marginTop: 36 }}>Ürünün mü var, videoların mı? Sahne senin.</div>
+        <div style={{ display: "flex", fontSize: 26, marginTop: 48, color: "#a5a5b6" }}>Bağımsız başvuru sitesi · tiktokshopbasvuru.com</div>
       </div>
     ),
     size,

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-const half = `font-display font-extrabold flex min-h-14 flex-1 items-center justify-center text-xl text-ink focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-post`;
+const half = `font-display font-extrabold flex min-h-14 flex-1 items-center justify-center text-base text-night focus-visible:-outline-offset-8 focus-visible:outline-night`;
 
 // Yalnızca mobil: ilk ekran geçilince belirir, alt bilgideki düğmeler görününce çekilir.
 // Alt bilginin içinde durmalı; konumunu ondan okur.
@@ -32,14 +32,14 @@ export function ApplyBar() {
       ref={ref}
       aria-label="Hızlı başvuru"
       inert={!show}
-      className={`fixed inset-x-0 bottom-0 z-30 flex border-t-2 border-ink bg-ink pb-[env(safe-area-inset-bottom)] transition-transform duration-200 motion-reduce:transition-none md:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-night pb-[env(safe-area-inset-bottom)] transition-transform duration-200 motion-reduce:transition-none md:hidden ${
         show ? "translate-y-0" : "translate-y-full"
       }`}
     >
-      <Link href="/#basvuru-brand" className={`${half} border-r-2 border-ink bg-post`}>
+      <Link href="/#basvuru-brand" className={`${half} bg-pink`}>
         Markayım<span className="sr-only">, başvur</span>
       </Link>
-      <Link href="/#basvuru-creator" className={`${half} bg-kraft`}>
+      <Link href="/#basvuru-creator" className={`${half} bg-cyan`}>
         Creator’ım<span className="sr-only">, başvur</span>
       </Link>
     </nav>
